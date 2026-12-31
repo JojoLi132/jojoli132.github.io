@@ -21,20 +21,38 @@ projects.push(['Python · pandas · WebR','AtmosLab','I compared three wildfire 
 'I added a local Qwen model to select analysis routines. Python checks units, species and time windows. Saved inputs and settings let me repeat a calculation.']);
 projects.push(...studies);
 const experience=[
- ['Suzhou · May–Aug 2026','Marketing Operations Intern','Creating campaign content with CodeBanana',
- 'I built workflows in Mobvoi’s CodeBanana platform to automate parts of content creation for Xiaohongshu and Douyin. Based on market feedback, I revised prompts and changed the sequence of steps for creating a draft.',
- 'I reviewed campaign conversion rates and worked with product managers and engineers to propose changes for problems users encountered repeatedly.'],
- ['Shanghai · May–Aug 2025','Marketing Operations Intern','Coordinating creator campaigns',
- 'I coordinated promotions for consumer AI products on two platforms, Xiaohongshu and Douyin. I contacted creators, planned collaborations with influencers and everyday users, and helped launch the campaigns.',
- 'I reviewed audience engagement across both platforms to help the team decide whom to reach in the next round.'],
- ['Beijing · May–Aug 2024','Data Processing Intern','Preparing multilingual speech data',
- 'I wrote Python and shell scripts to automate audio preprocessing. My work included two speech datasets, the Kazakh Speech Corpus and ASR-CCHSHDIACSC.',
- 'I generated structured JSON metadata and organized it alongside the recordings in OSS cloud storage so the team could use the files for analysis and model training.']
+ {
+  place:'Suzhou',year:2026,role:'Marketing Operations Intern',
+  title:'Improving the drafting process in CodeBanana',
+  paragraphs:[
+   'I built workflows on Mobvoi’s generative AI platform to automate parts of content creation for Xiaohongshu and Douyin. Based on market feedback, I rewrote prompts and reordered the steps users followed to create a draft.',
+   'I worked with product managers and engineers to turn recurring user difficulties into proposals for changes to the drafting tools. I also reviewed conversion rates to inform the team’s campaign planning.'
+  ]
+ },
+ {
+  place:'Shanghai',year:2025,role:'Marketing Operations Intern',
+  title:'Matching creators with audiences',
+  paragraphs:[
+   'For campaigns on Xiaohongshu and Douyin, I reached out to influencers and everyday users of Mobvoi’s consumer AI products. I helped plan the collaborations and coordinate the launches.',
+   'I reviewed audience engagement on both platforms to help the team choose which audiences to reach in later campaigns.'
+  ]
+ },
+ {
+  place:'Beijing',year:2024,role:'Data Processing Intern',
+  title:'Preparing audio for speech recognition',
+  paragraphs:[
+   'I wrote Python and shell scripts to automate preprocessing for multilingual recordings, including audio from the Kazakh Speech Corpus and ASR-CCHSHDIACSC.',
+   'The scripts generated structured JSON metadata. I stored the metadata alongside the processed audio in OSS cloud storage for analysis and model training.'
+  ]
+ }
 ];
 function renderExperience(){
  content.innerHTML=`<section class="history"><h3>Three summers at Mobvoi</h3>
- ${experience.map(([date,role,title,work,result])=>`<article><div><div class="meta">${date}</div><strong>${role}</strong></div><div><h4>${title}</h4><p>${work}</p><p>${result}</p></div></article>`).join('')}</section>
- <section class="eventStory"><img width="1448" height="1086" src="ces-ticnote.png" alt="Demonstrating TicNote at CES 2026 in Las Vegas"><div><div class="meta">Shanghai &amp; Las Vegas</div><h3>Four events with Mobvoi</h3><p>At three consecutive World Artificial Intelligence Conferences in Shanghai (2024–2026), I showed prospective customers and technology partners how Mobvoi’s AI tools could help with business tasks.</p><p>At CES in January 2026, I demonstrated TicNote and answered visitors’ questions about the AI note-taker.</p><a class="link" href="#ticnote">Read my independent TicNote analysis →</a></div></section>`;
+ ${experience.map(({place,year,role,title,paragraphs})=>`<article><div class="jobDate"><div class="meta">${place} · May–Aug ${year}</div><strong>${role}</strong></div><div><h4>${title}</h4>${paragraphs.map(t=>'<p>'+t+'</p>').join('')}</div></article>`).join('')}</section>
+ <section class="eventStory"><img width="1448" height="1086" src="ces-ticnote.png" alt="Demonstrating TicNote at CES 2026 in Las Vegas"><div><div class="meta">Product demonstrations</div><h3>Talking with visitors at WAIC and CES</h3>
+ <p>I represented Mobvoi at the World Artificial Intelligence Conference in Shanghai in 2024, 2025 and 2026. I showed prospective customers and technology partners how they could use generative AI in their work.</p>
+ <p>At CES in Las Vegas in January 2026, I demonstrated TicNote and answered questions about how it takes meeting notes.</p>
+ <p>In a separate design exercise, I explored a question about those notes. How can a team tell whether someone actually agreed to a deadline?</p><a class="link" href="#ticnote">Try my TicNote review prototype →</a></div></section>`;
 }
 const content=document.querySelector('#content'),panel=document.querySelector('#panel');
 function show(i){
@@ -42,7 +60,7 @@ function show(i){
  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.view===i));
  content.replaceChildren();
  if(i===1){renderExperience();return}
- if(i===2)content.innerHTML='<article class="about"><img class="portrait" src="xuanzhe.png" width="1254" height="1254" alt="Xuanzhe Li"><h3>From speech data to AI products</h3><p>I’m Xuanzhe, a computer science and engineering student at The Ohio State University in Columbus. I’m on the artificial intelligence track and expect to graduate in May 2027. My cumulative GPA is 3.7/4.0. My coursework includes artificial intelligence, database systems and operating systems.</p><p>At Mobvoi, I started by preparing audio for speech recognition. Two summers later, I was revising prompts for marketing teams. Working on both sides of an AI product made me curious about how people decide whether to trust its output.</p><h3 class="focus">What I want to study</h3><p>In graduate school, I want to study how interface design affects decisions people make with AI. For example, would showing a speaker’s exact words next to a suggested deadline help a project manager catch a mistake?</p><h3>Tools I use</h3><p>Python, NumPy, pandas, SQL, SQLite, Java, C, POSIX threads, C#, MonoGame, Git and Linux.</p><a class="link" href="mailto:li.13569@osu.edu">li.13569@osu.edu</a></article>';
+ if(i===2)content.innerHTML='<article class="about"><img class="portrait" src="xuanzhe.png" width="1254" height="1254" alt="Xuanzhe Li"><h3>From speech data to AI products</h3><p>I’m Xuanzhe, a computer science and engineering student at The Ohio State University in Columbus. I’m on the artificial intelligence track and expect to graduate in May 2027. My cumulative GPA is 3.7/4.0. My coursework includes artificial intelligence, database systems and operating systems.</p><p>My work at Mobvoi gave me two perspectives on AI. Preparing speech data meant thinking about what goes into a model. Demonstrating TicNote meant explaining what comes out of it to someone who might use it at work.</p><h3 class="focus">What I want to study</h3><p>I want to design AI products that make it easy to check a result. In my <a class="inlineWork" href="#ticnote">TicNote prototype</a>, readers can compare a task with the speaker’s own words. In <a class="inlineWork" href="#atmoslab">AtmosLab</a>, they can compare the same model over two time windows. In graduate school, I want to learn how to test whether those design choices help people catch mistakes.</p><h3>Tools I use</h3><p>Python, NumPy, pandas, SQL, SQLite, Java, C, POSIX threads, C#, MonoGame, Git and Linux.</p><a class="link" href="mailto:li.13569@osu.edu">li.13569@osu.edu</a></article>';
  else projects.forEach(([meta,name,desc,...more],j)=>{
  let b=document.createElement('button');b.className='card';b.setAttribute('aria-label','Read about '+name);b.innerHTML='<div class="art"><canvas aria-hidden="true" data-art="'+(j+i*5)+'"></canvas></div><span class="plus" aria-hidden="true">+</span><div class="meta">'+meta+'</div><h3>'+name+'</h3><p>'+desc+'</p>';if(!i&&j===1){b.classList.add('feature');b.querySelector('.art').outerHTML='<div class="art cover"><img src="ruins/title.png" alt=""><span>Play in browser · Explore the game</span></div>'}
 if(!i&&j===5){b.classList.add('atmos');b.querySelector('.art').outerHTML=atmosCover()}if(!i&&[6,7].includes(j))b.querySelector('.art').outerHTML=studyArt(j);
