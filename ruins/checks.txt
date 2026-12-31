@@ -1,0 +1,21 @@
+Passed 16 final gameplay checks.
+Passed 25 reward-room and boss-entry checks.
+Passed 39 coin-drop checks.
+Passed 26 shop transaction checks.
+Passed 193 room gameplay checks.
+Passed 40 shop purchase boundary checks.
+Passed 15 input transition checks.
+Passed 114 map input and layout checks.
+Passed 126 room combat integration checks.
+Passed 25 enemy-clear door gameplay checks.
+Passed 13 puzzle-condition checks.
+Passed 156 Prism Guardian checks.
+Passed 227 HUD data and layout checks.
+Passed 17 laboratory safety checks.
+Passed 84 dash checks.
+Passed 29 gem protection checks.
+Passed 45 updated invulnerability rule checks.
+Passed 14 puzzle reward checks.
+Passed 36 shop-room and map checks.
+Passed 29 court compass checks.
+Passed 102 room enemy-movement integration checks.

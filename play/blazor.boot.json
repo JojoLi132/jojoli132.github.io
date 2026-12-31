@@ -1,0 +1,43 @@
+{
+  "mainAssemblyName": "Ruins",
+  "resources": {
+    "hash": "sha256-InGdQ7TMSpmDGnVmXWPCoe91FUK8zpxtOZwcVfEyg+A=",
+    "jsModuleNative": {
+      "dotnet.native.8.0.31.9117tlbiik.js": "sha256-9NoXeVUo4WNrEqrjAp/y3Yc8NmDcymQkzMGOIbIpGio="
+    },
+    "jsModuleRuntime": {
+      "dotnet.runtime.8.0.31.0nesupeloh.js": "sha256-qzVt86q0GKgDNek5+WFBz2hU8jGxI86YJeZmNGXj/qM="
+    },
+    "wasmNative": {
+      "dotnet.native.wasm": "sha256-f6b8OMzPxZicfBuJQC7pY0XrqnffvHX76rqLeGpL7oI="
+    },
+    "assembly": {
+      "MonoGame.Framework.wasm": "sha256-8TIGlHVh2OJSjrojEAm32iVb6V2Ghc9Vrm1Z6cxtGwA=",
+      "netstandard.wasm": "sha256-Bf6pYpZOIH3FR4Jom1cQ2noNU9N6rzwVNIxra7iyOkY=",
+      "NVorbis.wasm": "sha256-/8ljo6M1M6r2Ejnne+c8SN7e45mr40w3W2ENZUwscsA=",
+      "Ruins.wasm": "sha256-k0uVcxYLVyK45ZE36pVDAf3x/sS7v3JcsBn1TuMqIfM=",
+      "System.Collections.Concurrent.wasm": "sha256-RmOI3tLUjlp02uGGvwrD6TBFqlCaOkENN7mp2/mzXIo=",
+      "System.Collections.wasm": "sha256-I866jPqIFEErGwftagDrdXsVqe4fqnzao4oth1VXG+g=",
+      "System.ComponentModel.TypeConverter.wasm": "sha256-uv+YKt889UrVsSkHRICqwekwhPWk8RIWEn0W2xXVVeE=",
+      "System.Linq.wasm": "sha256-WaMB39spvwokDOgKZkg5vkGjw0qSe+XqEfppwTexiGc=",
+      "System.Memory.wasm": "sha256-STHXbhBuPBjc6viv3LuarAF4OYAOYEG3ezsqlHOPs7o=",
+      "System.ObjectModel.wasm": "sha256-ZMiMViuRTvuOeCzLxKvmpQ0JkFWut8u94HZnfoLrrs8=",
+      "System.Private.CoreLib.wasm": "sha256-pCYM8D5Vxpd/vn74K+NtImR5iQ4mzH99McDbWsiQUXc=",
+      "System.Private.Uri.wasm": "sha256-f73nrNsWkKaA6XvFE6PlwUeboCG6UC0VFAq3+v+bvEU=",
+      "System.Runtime.InteropServices.JavaScript.wasm": "sha256-Z6sSrjQz6vxLM1i0Rr3zE4ikXNrK6tjZLjP4v6Dr8II=",
+      "System.Runtime.InteropServices.wasm": "sha256-e0wQ5+VvuhyyKKv7jtgjZkpKrwFO8MGXcvA4O9fqb5o=",
+      "System.Runtime.Serialization.Primitives.wasm": "sha256-zRSU5jBQUrmrvclvY98KWhMHhukJuwChOoRNH0nVRbg=",
+      "System.Runtime.wasm": "sha256-jSOWroiufwZVFp4LipHB9xBs5gA3GwDCP8J+jDxOqeA=",
+      "System.Text.Encodings.Web.wasm": "sha256-DPGUt8O2FoM4Hj0WRnfJQEamHzK7UUVynT9QgV6+G/s=",
+      "System.Text.Json.wasm": "sha256-CvHWEYaQ8FXgURk3smbTAtMMRc8HvV8N6tkctHuwPUI=",
+      "System.Threading.wasm": "sha256-FrImR8uI7SFpDJ0+2mAwC4Ypw02AdaoP5uUpxHXs5/k="
+    }
+  },
+  "cacheBootResources": true,
+  "debugLevel": 0,
+  "linkerEnabled": true,
+  "globalizationMode": "invariant",
+  "extensions": {
+    "blazor": {}
+  }
+}
