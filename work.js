@@ -2,46 +2,54 @@ const projects=[
 ['Python · NumPy · Oct 2026','Projection and model fitting','Rotate a projection axis to see how much variation survives in one dimension.',
 'In Ohio State’s introductory AI course, I implemented three steps of principal component analysis in a supplied framework. I computed the mean, built the covariance matrix and projected centered data onto the selected principal components.',
 'The framework handled eigendecomposition and visualization. I compared the projections of MNIST, Swiss roll and toy datasets. The rolled surface illustrates a limit of PCA. A linear projection can preserve directions of high variance without unfolding the surface.'],
-['CSE 3902 · C# · MonoGame','Starlight Ruins','I built the map, two puzzle rooms and player animations for our five-person dungeon game. Play all nine locations in your browser.',
+['CSE 3902 · C# · MonoGame','Starlight Ruins','On a five-person team, I built the map, two puzzle rooms and player animations. Play all nine locations in your browser.',
 'I designed the animation interface so teammates could request an action and a direction without tracking sprite coordinates. The player’s body stays anchored even when the sword extends beyond it.',
 'I verified 44 frames across 16 clips and ran 79 logic checks. Walking loops continuously. An attack stops on its final frame.'],
-['C# · MonoGame · Sep 2026','Star Courier','A solo project that turned a piece of instructor feedback into a redesign of directional movement.',
+['C# · MonoGame · Sep 2026','Star Courier','I redesigned the character animations in my solo game so players could see which way they were moving.',
 'I built a keyboard and mouse prototype using command classes and interfaces. My first version moved in four directions but only showed a side view. The instructor pointed out that the character needed to face up and down as well.',
 'I added front and back animations and flipped the side sprite for left and right movement. I kept the original build, tested the revised version separately and updated the controls and build notes.'],
-['C · GCC · Clang · Mar 2026','Quicksort under test','A sorting benchmark on ten million integers where the proposed optimizations lost to the baseline.',
+['C · GCC · Clang · Mar 2026','Quicksort under test','I benchmarked two versions of quicksort on ten million integers. The original ran faster in all six trials.',
 'I compared a baseline quicksort, a modified implementation and the C library’s qsort across repeated runs with GCC and Clang. The modifications included median-of-three pivot selection, an insertion sort cutoff and branch-free partitioning.',
 'The modified version took longer in all six trials. With Clang, mean runtime rose from 16.02 to 31.64 seconds. To find out why, my next experiment would isolate one change at a time and repeat the comparison across input distributions.'],
-['Design · User research · Spring 2024','A puzzle for young hands','A four-person engineering design project that brought a tactile puzzle into an elementary school.',
+['Design · User research · Spring 2024','A puzzle for young hands','Our four-person team designed a tactile puzzle and tested it with elementary school students.',
 'Our team combined user research with a review of existing products to design and prototype a tactile puzzle for children. We tested the prototype at a local elementary school.',
 'I co-authored our 46-page design report, which documented the prototype and the team’s approach to testing it with children.']
 ];
-projects.push(['Python · pandas · WebR','AtmosLab','I compared three wildfire simulations with measurements from Missoula. See how the choice of time window changes the result.',
+projects.push(['Python · pandas · WebR','AtmosLab','I compared three wildfire emissions scenarios with air quality measurements in Missoula. Which model comes closest depends on the dates you choose.',
 'I built a local workspace for comparing atmospheric measurements with published model outputs. I checked for duplicates and kept hours with an observation and all three simulations.',
 'The model labels an hourly average at 10:30. I matched it to the hour beginning at 10:00, then checked how the results changed when I shifted the match forward one hour.',
 'I added a local Qwen model to select analysis routines. Python checks units, species and time windows. Saved inputs and settings let me repeat a calculation.']);
 projects.push(...studies);
 const experience=[
-['Mobvoi · Suzhou · May–Aug 2026','AI content workflows','Marketing Operations Intern working with CodeBanana, a generative AI platform.',
-'I used CodeBanana to automate parts of campaign content creation for Xiaohongshu and Douyin. Market feedback informed edits to both the prompts and the steps that people followed to use them.',
-'I worked with product and engineering colleagues to propose changes to the platform and reviewed campaign performance and conversion metrics.'],
-['Mobvoi · Shanghai · May–Aug 2025','Creator partnerships','Marketing Operations Intern connecting consumer AI products with audiences on Xiaohongshu and Douyin.',
-'I coordinated outreach to influencers and consumer creators, planned collaborations and supported campaign execution across both platforms. I reviewed engagement data to inform audience targeting for subsequent promotions.'],
-['Mobvoi · Beijing · May–Aug 2024','Multilingual speech data','Data Processing Intern preparing audio and metadata for speech recognition work.',
-'I wrote Python and shell scripts to preprocess recordings from multilingual speech collections, including the Kazakh Speech Corpus. I generated structured JSON metadata and organized the processed files in OSS cloud storage for downstream analysis and model training.']
+ ['Suzhou · May–Aug 2026','Marketing Operations Intern','Creating campaign content with CodeBanana',
+ 'I built workflows in Mobvoi’s CodeBanana platform to automate parts of content creation for Xiaohongshu and Douyin. Based on market feedback, I revised prompts and changed the sequence of steps for creating a draft.',
+ 'I reviewed campaign conversion rates and worked with product managers and engineers to propose changes for problems users encountered repeatedly.'],
+ ['Shanghai · May–Aug 2025','Marketing Operations Intern','Coordinating creator campaigns',
+ 'I coordinated promotions for consumer AI products on two platforms, Xiaohongshu and Douyin. I contacted creators, planned collaborations with influencers and everyday users, and helped launch the campaigns.',
+ 'I reviewed audience engagement across both platforms to help the team decide whom to reach in the next round.'],
+ ['Beijing · May–Aug 2024','Data Processing Intern','Preparing multilingual speech data',
+ 'I wrote Python and shell scripts to automate audio preprocessing. My work included two speech datasets, the Kazakh Speech Corpus and ASR-CCHSHDIACSC.',
+ 'I generated structured JSON metadata and organized it alongside the recordings in OSS cloud storage so the team could use the files for analysis and model training.']
 ];
+function renderExperience(){
+ content.innerHTML=`<section class="history"><h3>Three summers at Mobvoi</h3>
+ ${experience.map(([date,role,title,work,result])=>`<article><div><div class="meta">${date}</div><strong>${role}</strong></div><div><h4>${title}</h4><p>${work}</p><p>${result}</p></div></article>`).join('')}</section>
+ <section class="eventStory"><img width="1448" height="1086" src="ces-ticnote.png" alt="Demonstrating TicNote at CES 2026 in Las Vegas"><div><div class="meta">Shanghai &amp; Las Vegas</div><h3>Four events with Mobvoi</h3><p>At three consecutive World Artificial Intelligence Conferences in Shanghai (2024–2026), I showed prospective customers and technology partners how Mobvoi’s AI tools could help with business tasks.</p><p>At CES in January 2026, I demonstrated TicNote and answered visitors’ questions about the AI note-taker.</p><a class="link" href="#ticnote">Read my independent TicNote analysis →</a></div></section>`;
+}
 const content=document.querySelector('#content'),panel=document.querySelector('#panel');
 function show(i){
  document.querySelector('#title').textContent=['Selected projects','Experience','About me'][i];
  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.view===i));
  content.replaceChildren();
- if(i===2)content.innerHTML='<article class="about"><img class="portrait" src="xuanzhe.png" width="1254" height="1254" alt="Xuanzhe Li"><h3>From speech data to AI products</h3><p>I’m Xuanzhe, a computer science and engineering student at The Ohio State University in Columbus. I’m on the artificial intelligence track and expect to graduate in May 2027. My cumulative GPA is 3.7/4.0. My coursework includes artificial intelligence, database systems and operating systems.</p><p>Across three summers at Mobvoi, I moved from preparing speech recordings to working with creators and testing how generative AI fits into their work. I want to build tools that make sense to the people who use them, and learn how to evaluate those tools in practice.</p><h3 class="focus">What I want to study</h3><p>When a tool gives different answers for different time windows, how can we help people see why? In graduate school, I want to study how interface design and machine learning affect the way people interpret results.</p><h3>Tools I use</h3><p>Python, NumPy, pandas, SQL, SQLite, Java, C, POSIX threads, C#, MonoGame, Git and Linux.</p><a class="link" href="mailto:li.13569@osu.edu">li.13569@osu.edu</a></article>';
- else (i?experience:projects).forEach(([meta,name,desc,...more],j)=>{
+ if(i===1){renderExperience();return}
+ if(i===2)content.innerHTML='<article class="about"><img class="portrait" src="xuanzhe.png" width="1254" height="1254" alt="Xuanzhe Li"><h3>From speech data to AI products</h3><p>I’m Xuanzhe, a computer science and engineering student at The Ohio State University in Columbus. I’m on the artificial intelligence track and expect to graduate in May 2027. My cumulative GPA is 3.7/4.0. My coursework includes artificial intelligence, database systems and operating systems.</p><p>At Mobvoi, I started by preparing audio for speech recognition. Two summers later, I was revising prompts for marketing teams. Working on both sides of an AI product made me curious about how people decide whether to trust its output.</p><h3 class="focus">What I want to study</h3><p>In graduate school, I want to study how interface design affects decisions people make with AI. For example, would showing a speaker’s exact words next to a suggested deadline help a project manager catch a mistake?</p><h3>Tools I use</h3><p>Python, NumPy, pandas, SQL, SQLite, Java, C, POSIX threads, C#, MonoGame, Git and Linux.</p><a class="link" href="mailto:li.13569@osu.edu">li.13569@osu.edu</a></article>';
+ else projects.forEach(([meta,name,desc,...more],j)=>{
  let b=document.createElement('button');b.className='card';b.setAttribute('aria-label','Read about '+name);b.innerHTML='<div class="art"><canvas aria-hidden="true" data-art="'+(j+i*5)+'"></canvas></div><span class="plus" aria-hidden="true">+</span><div class="meta">'+meta+'</div><h3>'+name+'</h3><p>'+desc+'</p>';if(!i&&j===1){b.classList.add('feature');b.querySelector('.art').outerHTML='<div class="art cover"><img src="ruins/title.png" alt=""><span>Play in browser · Explore the game</span></div>'}
 if(!i&&j===5){b.classList.add('atmos');b.querySelector('.art').outerHTML=atmosCover()}if(!i&&[6,7].includes(j))b.querySelector('.art').outerHTML=studyArt(j);
 const proof=evidenceCover(j,i);if(proof)b.querySelector('.art').outerHTML=proof;content.append(b);
  b.onclick=()=>{panel.querySelector('.body').innerHTML='<div class="meta">'+meta+'</div><h2 id="itemTitle">'+name+'</h2>'+[desc,...more].map(t=>'<p>'+t+'</p>').join('');if(!i&&j===1)gameDemo();if(!i&&j===0)pcaDemo();if(!i&&j===5){atmosDemo();panel.querySelector('.body p').insertAdjacentHTML('afterend','<p class="takeaway">For September 13–19, the baseline model underestimated carbon monoxide by 40.2% across 168 matched hours. Across all 716 matched hours in September, the gap was 43.4%. The choice of hours belongs alongside the result.</p>')}if(!i&&j>=6)studyDemo(j,panel.querySelector(".body"));if(!i)showEvidence(j,panel.querySelector(".body"));panel.showModal();panel.scrollTop=0}
  });
- if(i===1)content.insertAdjacentHTML('beforeend','<section class="eventStory"><img width="1448" height="1086" src="ces-ticnote.png" alt="TicNote demonstration at CES 2026"><div><div class="meta">CES 2026 · Las Vegas</div><h3>Demonstrating TicNote</h3><p>At CES, I demonstrated TicNote and answered questions about how the AI note-taker works. I also represented Mobvoi at the World Artificial Intelligence Conference in Shanghai from 2024 through 2026.</p><a class="link" href="#ticnote">Read my TicNote analysis →</a></div></section>');
+
  if(i===0){const cards=[...content.children];const divider=document.createElement('h3');divider.className='moreWork';divider.textContent='More coursework';for(const [k,label] of [[5,'Compare measurements'],[1,'Explore the game'],[7,'Test the SQL join']])cards[k].insertAdjacentHTML('beforeend','<span class="spot">'+label+'</span>');const duo=document.createElement('div');duo.className='duo';
  const tic=document.createElement('a');tic.href='#ticnote';tic.className='card';
  tic.innerHTML=`<div class="art"><svg viewBox="0 0 480 230" aria-hidden="true" style="background:#102e50"><g fill="#8edfd8">${Array.from({length:53},(_,i)=>{const h=5+Math.abs(Math.sin(i*.67)*Math.cos(i*.15))*60;return '<rect x="'+(32+i*8)+'" y="'+(66-h/2)+'" width="4" height="'+h+'" rx="2"/>'}).join('')}</g><rect x="37" y="114" width="406" height="84" rx="10" fill="#fff"/><g font-family="Segoe UI,Arial" fill="#163554"><text x="57" y="145" font-size="14" letter-spacing="2">ACTION ITEM   /   01:22</text><text x="57" y="176" font-size="21">Send the quote</text><rect x="305" y="148" width="118" height="36" rx="18" fill="#ffeadc"/><text x="323" y="172" font-size="17" fill="#8d3a16">By Friday?</text></g></svg></div><div class="meta">Product analysis · Prototype</div><h3>TicNote</h3><p>When does a suggested deadline become a promise? Try my design for checking a meeting summary against what people actually said.</p><span class="spot">Review an action item →</span>`;
@@ -112,7 +120,7 @@ function gameDemo(){
 }
 function pcaDemo(){
  const box=panel.querySelector('.body');
- box.insertAdjacentHTML('beforeend',`<h3>Which direction keeps the most information?</h3><p>Rotate the blue axis. Each line connects a sample to its projection. Try to capture as much of the spread as possible.</p>
+ box.insertAdjacentHTML('beforeend',`<h3>Which direction preserves the most variance?</h3><p>Rotate the blue axis. Each line connects a sample to its projection. Try to capture as much of the spread as possible.</p>
  <svg viewBox="0 0 360 250" width="100%" role="img" aria-label="Projection of centered sample points onto a rotating axis" style="background:#edf3fa;border-radius:12px"></svg>
  <div class="controls"><label>Angle<input type="range" min="-90" max="90" value="0"></label><button>Find first component</button></div>
  <output style="display:block;margin:12px 0"></output><small>Synthetic sample · Python and NumPy coursework</small>`);
