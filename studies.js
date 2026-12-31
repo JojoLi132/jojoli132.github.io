@@ -2,7 +2,7 @@ const studies=[
 ['CSE 3521 · Python','The cost of a shortcut','Compare four search algorithms on a grid where the shortest route crosses expensive terrain.',
 'I implemented depth-first, breadth-first, uniform-cost and A* search in a course framework. Each node stores its parent and incoming action. Once the goal is reached, I follow those links back to reconstruct the path.',
 'In this example, moving one square costs 1 except on the orange strip. Breadth-first search minimizes moves. Uniform-cost search considers the accumulated cost. A* also uses Manhattan distance as a lower bound on the remaining cost.'],
-['CSE 3241 · SQLite','Fit-4-Life','A gym database with 36 tables. How do you count registrations without hiding an empty class?',
+['CSE 3241 · SQLite','Fit-4-Life','One SQL join made an empty class disappear. Compare the two queries on 149 sessions from our 36-table gym database.',
 'Our database maps 28 entities to 36 tables and three reporting views for club memberships, lockers and class schedules. I traced a booking from the registration table to the schedule a member would see.',
 'The schedule joins registrations by session and filters out cancellations inside the join. Counting member IDs keeps the empty session at zero. Counting rows would give it a phantom attendee.'],
 ['CSE 2431 · C · POSIX threads','When the queue fills up','Step through a bounded buffer and see why a waiting producer must release the lock.',
