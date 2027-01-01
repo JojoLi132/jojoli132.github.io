@@ -15,3 +15,20 @@
 #content .shortcut24 svg{width:100%;height:95%}
 @media(max-width:900px){.search24 .compare22{grid-template-columns:minmax(0,1fr)}.search24 .compare22 h3{font-size:26px}.search24 .result22{padding:4px}.search24 .result22 table{font-size:12px}.search24 .result22 :is(td,th){padding:10px 2px}}
 @media(min-width:701px) and (max-width:950px){#content.grid:has(.moreWork)>.card:last-child{grid-column:1/-1;max-width:calc(50% - 12px);justify-self:center;width:100%}}
+.options27,.key27,.bar27{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.options27{justify-content:space-between;margin:14px 0 20px}.options27 .switch22{margin:0}
+.plotgrid27{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:25px}
+#map27 svg{width:100%;display:block}
+#map27,.key27{background:#112e45;border-radius:12px 12px 0 0}
+.key27{border-radius:0 0 12px 12px;padding:12px 16px;color:#dae8ef;font-size:13px;justify-content:space-between}
+.key27 span:first-child{color:#9cd6e1}.key27 span:nth-child(2){color:#ffce72}.key27 span:nth-child(3){color:#ff9680}
+.bar27{margin:12px 0}.maze27 label{font-weight:600;font-size:15px}
+#method27{font-size:29px;line-height:1.15;margin:0}
+#caseStudy .plotgrid27 p{font-size:16px;line-height:1.5;margin:10px 0}
+#status27{font-size:15px;font-variant-numeric:tabular-nums;color:#10534e;font-weight:600}
+.phase27{display:flex;gap:10px;align-items:center;margin:12px 0}
+.maze27 .result22{margin:16px 0}
+.maze27 #play27{background:#12534e;color:white;min-width:84px}
+#content .shortcut24 img{width:100%;height:100%;object-fit:contain}
+@media(max-width:920px){.plotgrid27{grid-template-columns:minmax(0,1fr);gap:15px}.options27{gap:12px}.maze27 .result22{padding:6px}}
+@media(max-width:490px){.maze27 .switch22,.bar27{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:5px}.maze27 #play27{min-width:0}.maze27 .bar27 button{padding:9px 0}.key27{display:grid;grid-template-columns:auto auto;padding:10px;font-size:12px}.maze27 .result22 table{font-size:13px}.maze27 #method27{font-size:25px}}

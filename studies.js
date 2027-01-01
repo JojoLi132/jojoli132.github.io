@@ -1,5 +1,5 @@
 const studies=[
-['CSE 3521 · Python','The cost of a shortcut','Replay four Python searches and see when a longer route becomes cheaper.'],
+['CSE 3521 · Python','AI Pathfinding & Heuristic Search','Replay four search algorithms on Pacman maze data and trace the choices behind a 68-step path.'],
 ['CSE 3241 · SQLite','Fit-4-Life','I implemented the schema and three views for a fitness club database. See how a single SQL change can hide a class or add a booking.'],
 ['CSE 2431 · C · POSIX threads','When the queue fills up','Follow two threads through a three-slot queue, then check how both implementations handled a million items.']
 ];
@@ -15,7 +15,7 @@ const route=[
  ['Prism Sanctuary','Defeat the Prism Guardian to reveal the Star Shard. Pick it up to finish the run.']
 ];
 function studyArt(j){
- if(j===6)return '<div class="art shortcut24">'+map24(routeData23.runs[4][3],999,5)+'</div>';
+ if(j===6)return '<div class="art shortcut24"><img src="shortcut/cover.svg" alt="A* expansion trace and route on mediumMaze"></div>';
  if(j===7)return fitCover();
  return '<div class="art ring">'+Array.from({length:10},(_,i)=>'<i style="transform:rotate('+i*36+'deg)"></i>').join('')+'</div>'
 }

@@ -71,7 +71,7 @@ const proof=evidenceCover(j,i);if(proof)b.querySelector('.art').outerHTML=proof;
  cards[1].querySelector('.plus')?.remove();gameLink.append(...cards[1].childNodes);
  const fitLink=document.createElement('a');fitLink.className='card';fitLink.href='#fit-4-life';
  cards[7].querySelector('.plus')?.remove();fitLink.append(...cards[7].childNodes);
- const link=document.createElement('a');link.className='card';link.href='#shortcut';cards[6].querySelector('.plus')?.remove();link.append(...cards[6].childNodes);
+ const link=document.createElement('a');link.className='card';link.href='#pathfinding';cards[6].querySelector('.plus')?.remove();link.append(...cards[6].childNodes);
  link.insertAdjacentHTML('beforeend','<span class="spot">Replay the search →</span>');
  const modelsLink=document.createElement('a');modelsLink.className='card';modelsLink.href='#models';cards[0].querySelector('.plus')?.remove();modelsLink.append(...cards[0].childNodes);
  modelsLink.insertAdjacentHTML('beforeend','<span class="spot">Compare the models →</span>');

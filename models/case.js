@@ -1,7 +1,7 @@
 async function modelsCase25(){
  document.body.classList.add('reading');
  document.title='Projection and model fitting · Xuanzhe Li';
- caseRoot.innerHTML=`<div class="caseNav"><a href="#work">← Selected projects</a><a href="#shortcut">The cost of a shortcut →</a></div>
+ caseRoot.innerHTML=`<div class="caseNav"><a href="#work">← Selected projects</a><a href="#pathfinding">AI Pathfinding &amp; Heuristic Search →</a></div>
  <article class="fit22 ml25"><div class="meta">Ohio State · CSE 3521 · Python and NumPy</div>
  <h1 tabindex="-1">Projection and model fitting</h1>
  <p class="lede">I fitted the same curve two ways. Gauss–Newton came closer on the training points. On the nine points I held out, gradient descent had a slight edge.</p>
