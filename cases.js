@@ -1,5 +1,6 @@
 const caseRoot=document.querySelector('#caseStudy');
 function caseView(hash){
+ if(hash==='#models'){modelsCase25();return true}
  if(hash==='#shortcut'){searchCase24();return true}
  if(hash==='#fit-4-life'){fitCase();return true}
  if(hash==='#starlight-ruins'){caseRoot.replaceChildren();gameCase21();return true}

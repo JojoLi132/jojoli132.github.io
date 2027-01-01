@@ -1,0 +1,19 @@
+.ml25 svg{display:block;width:100%;background:white;border-radius:12px;border:1px solid #d8e4eb}
+.ml25 .lab22{scroll-margin-top:80px}
+.ml25 .legend25{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 0;font-size:14px;font-weight:600;color:#154ca3}
+.legend25 span+span{color:#ad3e13}
+#caseStudy .ml25 .small25{font-size:15px;line-height:1.5;color:#42576d}
+.ml25 .slider25{display:block;font-size:16px;font-weight:600;margin:18px 0 12px}
+.ml25 output{float:right;color:#125952}
+.ml25 input{display:block;width:100%;accent-color:#125952;margin:10px 0;height:24px;cursor:pointer}
+#progress25,#line25,#point25{color:#124942;font-size:15px;font-variant-numeric:tabular-nums}
+.ml25 table{font-variant-numeric:tabular-nums}
+.ml25 .links22{margin-top:20px}
+.ml25 .compare22{grid-template-columns:minmax(0,1.24fr) minmax(0,1fr)}
+.ml25 .compare22>div{min-width:0}
+.ml25 .result22{font-size:16px}
+.ml25 .notes{padding-bottom:8px}
+.ml25 .compare22 .switch22{min-height:44px}
+@media(max-width:960px){.ml25 .compare22{grid-template-columns:minmax(0,1fr)}.ml25 .result22{padding:12px}.ml25 .notes{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media(max-width:460px){.ml25 .lab22{padding:12px}.ml25 .switch22{gap:6px}.ml25 .switch22 button{font-size:13px;padding:10px 6px}.ml25 .result22{padding:9px;font-size:14px}.ml25 table{font-size:12px;table-layout:fixed;overflow-wrap:anywhere}.ml25 td,.ml25 th{padding:8px 2px}.ml25 .slider25{font-size:14px}.ml25 #point25 table td:nth-child(1){width:20%}.ml25 .lab22 .compare22{gap:18px}.ml25 .legend25{font-size:13px}}
+

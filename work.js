@@ -1,7 +1,5 @@
 const projects=[
-['CSE 3521 · Python · NumPy','Projection and model fitting','Explore what PCA keeps and compare two nonlinear fits on held-out data.',
-'In Ohio State’s introductory AI course, I implemented three steps of principal component analysis in a supplied framework. I computed the mean, built the covariance matrix and projected centered data onto the selected principal components.',
-'The framework handled eigendecomposition and visualization. I compared the projections of MNIST, Swiss roll and toy datasets. The rolled surface illustrates a limit of PCA. A linear projection can preserve directions of high variance without unfolding the surface.'],
+['CSE 3521 · Python · NumPy','Projection and model fitting','Compare two fits on nine held-out points, then see how much variance two principal components capture.'],
 ['CSE 3902 · C# · MonoGame','Starlight Ruins','I built the map, puzzle layouts and player animations for our five-person game. Play it or inspect the code behind each scene.',
 'I designed the animation interface so teammates could request an action and a direction without tracking sprite coordinates. The player’s body stays anchored even when the sword extends beyond it.',
 'I verified 44 frames across 16 clips and ran 79 logic checks. Walking loops continuously. An attack stops on its final frame.'],
@@ -62,7 +60,7 @@ function show(i){
  let b=document.createElement('button');b.className='card';b.setAttribute('aria-label','Read about '+name);b.innerHTML='<div class="art"><canvas aria-hidden="true" data-art="'+(j+i*5)+'"></canvas></div><span class="plus" aria-hidden="true">+</span><div class="meta">'+meta+'</div><h3>'+name+'</h3><p>'+desc+'</p>';if(!i&&j===1){b.classList.add('feature');b.querySelector('.art').outerHTML='<div class="art cover"><img src="ruins/title.png" alt=""><span>Nine locations · Browser edition</span></div>'}
 if(!i&&j===5){b.classList.add('atmos');b.querySelector('.art').outerHTML=atmosCover()}if(!i&&[6,7].includes(j))b.querySelector('.art').outerHTML=studyArt(j);
 const proof=evidenceCover(j,i);if(proof)b.querySelector('.art').outerHTML=proof;content.append(b);
- b.onclick=()=>{panel.querySelector('.body').innerHTML='<div class="meta">'+meta+'</div><h2 id="itemTitle">'+name+'</h2>'+[desc,...more].map(t=>'<p>'+t+'</p>').join('');if(!i&&j===0)pcaDemo();if(!i&&j>=6)studyDemo(j,panel.querySelector(".body"));if(!i)showEvidence(j,panel.querySelector(".body"));panel.showModal();panel.scrollTop=0}
+ b.onclick=()=>{panel.querySelector('.body').innerHTML='<div class="meta">'+meta+'</div><h2 id="itemTitle">'+name+'</h2>'+[desc,...more].map(t=>'<p>'+t+'</p>').join('');if(!i&&j>=6)studyDemo(j,panel.querySelector(".body"));if(!i)showEvidence(j,panel.querySelector(".body"));panel.showModal();panel.scrollTop=0}
  });
 
  if(i===0){const cards=[...content.children];const divider=document.createElement('h3');divider.className='moreWork';divider.textContent='More coursework';for(const [k,label] of [[5,'Compare measurements'],[1,'Explore the game'],[7,'Explore the database →']])cards[k].insertAdjacentHTML('beforeend','<span class="spot">'+label+'</span>');const duo=document.createElement('div');duo.className='duo';
@@ -75,7 +73,9 @@ const proof=evidenceCover(j,i);if(proof)b.querySelector('.art').outerHTML=proof;
  cards[7].querySelector('.plus')?.remove();fitLink.append(...cards[7].childNodes);
  const link=document.createElement('a');link.className='card';link.href='#shortcut';cards[6].querySelector('.plus')?.remove();link.append(...cards[6].childNodes);
  link.insertAdjacentHTML('beforeend','<span class="spot">Replay the search →</span>');
- duo.append(tic,air,gameLink,fitLink);content.replaceChildren(duo,divider,cards[0],link,cards[8])}
+ const modelsLink=document.createElement('a');modelsLink.className='card';modelsLink.href='#models';cards[0].querySelector('.plus')?.remove();modelsLink.append(...cards[0].childNodes);
+ modelsLink.insertAdjacentHTML('beforeend','<span class="spot">Compare the models →</span>');
+ duo.append(tic,air,gameLink,fitLink);content.replaceChildren(duo,divider,modelsLink,link,cards[8])}
  drawAll()
 }
 const pages=['#work','#experience','#about'];
@@ -86,24 +86,4 @@ panel.querySelector('button').onclick=()=>panel.close();panel.onclick=e=>{if(e.t
 function sampleFrame(ms,count,interval,loop){
   const frame = Math.floor(ms / interval);
   return loop ? frame % count : Math.min(frame,count-1);
-}
-function pcaDemo(){
- const box=panel.querySelector('.body');
- box.insertAdjacentHTML('beforeend',`<h3>Which direction preserves the most variance?</h3><p>Rotate the blue axis. Each line connects a sample to its projection. Try to capture as much of the spread as possible.</p>
- <svg viewBox="0 0 360 250" width="100%" role="img" aria-label="Projection of centered sample points onto a rotating axis" style="background:#edf3fa;border-radius:12px"></svg>
- <div class="controls"><label>Angle<input type="range" min="-90" max="90" value="0"></label><button>Find first component</button></div>
- <output style="display:block;margin:12px 0"></output><small>Synthetic sample · Python and NumPy coursework</small>`);
- const pts=[[90,41],[80,65],[62,24],[45,45],[22,-6],[7,20],[106,57],[42,12]],slider=box.querySelector('input');
- let xx=0,yy=0,xy=0; for(const [x,y] of pts){xx+=x*x;yy+=y*y;xy+=x*y}
- function plot(){
- const theta=slider.value*Math.PI/180,u=Math.cos(theta),v=Math.sin(theta);
- let marks='<line x1="'+(-118*u)+'" y1="'+(-118*v)+'" x2="'+118*u+'" y2="'+118*v+'" stroke="#1753ad" stroke-width="2"/>';
- for(const [x,y] of pts)for(const s of [-1,1]){
- const d=s*(x*u+y*v);
- marks+='<line x1="'+s*x+'" y1="'+s*y+'" x2="'+d*u+'" y2="'+d*v+'" stroke="#8298ae"/><circle cx="'+s*x+'" cy="'+s*y+'" r="4" fill="#d95321"/><circle cx="'+d*u+'" cy="'+d*v+'" r="2.6" fill="#1654aa"/>';
- }
- box.querySelector('svg').innerHTML='<g transform="translate(180 125) scale(1 -1)">'+marks+'</g>';
- box.querySelector('output').textContent=slider.value+'° · '+(100*(xx*u*u+2*xy*u*v+yy*v*v)/(xx+yy)).toFixed(1)+'% of variance retained';
- }
- box.insertAdjacentHTML('beforeend','<h3>Checking the math</h3><p>In a second assignment, I fitted nonlinear models with Gauss–Newton and gradient descent. Both methods use the Jacobian, so a bug in the derivatives could affect both fits. I compared the analytic derivatives with central differences. The largest absolute difference in the check was 1.54 × 10⁻¹⁰.</p><p>On the same nonlinear dataset, Gauss–Newton had slightly lower training mean squared error (0.001808 vs. 0.001847), but gradient descent had lower test error (0.001724 vs. 0.001834). I would miss that reversal if I only compared training loss.</p>');slider.oninput=plot;box.querySelector('button').onclick=()=>{slider.value=Math.round(90/Math.PI*Math.atan2(2*xy,xx-yy));plot()};plot();
 }
