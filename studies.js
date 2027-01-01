@@ -1,7 +1,7 @@
 const studies=[
-['CSE 3521 · Python','AI Pathfinding & Heuristic Search','Replay four search algorithms on Pacman maze data and trace the choices behind a 68-step path.'],
-['CSE 3241 · SQLite','Fit-4-Life','I implemented the schema and three views for a fitness club database. See how a single SQL change can hide a class or add a booking.'],
-['CSE 2431 · C · POSIX threads','When the queue fills up','Follow two threads through a three-slot queue, then check how both implementations handled a million items.']
+['CSE 3521 · Python','AI Pathfinding & Heuristic Search','I traced four searches in Pacman. On mediumMaze, A* expanded 48 fewer states than uniform-cost search and found the same 68-step distance.'],
+['CSE 3241 · SQLite','Fit-4-Life','I compared SQL queries on our team’s fitness database. A LEFT JOIN kept all 149 sessions in the report, including one with no bookings.'],
+['CSE 2431 · C · POSIX threads','When the queue fills up','I implemented a bounded buffer two ways in C. Six additional tests found no missing or duplicate IDs across three buffer sizes.']
 ];
 const route=[
  ['Entrance Hall','Head east to collect a key and earn coins. Come back to buy Dash at the shop.'],

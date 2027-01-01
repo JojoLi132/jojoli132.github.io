@@ -11,9 +11,9 @@ function caseView(hash){
  caseRoot.replaceChildren();
  if(!active)return false;
  caseRoot.innerHTML=`<div class="caseNav"><a href="#work">← Selected projects</a><a href="#${tic?'atmoslab':'ticnote'}">${tic?'AtmosLab':'TicNote'} →</a></div>
- <div class="meta">${tic?'TicNote Shadow AI &nbsp; / &nbsp; Product demonstration':'AtmosLab 4.0 &nbsp; / &nbsp; Research software'}</div>
- <h1 tabindex="-1">${tic?'From lecture notes to homework':'Checking wildfire simulations, hour by hour'}</h1>
- <p class="lede">${tic?'Shadow is TicNote’s AI assistant. At Mobvoi’s booth, I showed visitors how I used it to summarize course material, guide my review and help me work through homework questions.':'I built AtmosLab to trace a figure back to its data, time window and calculation. Here you can explore hourly measurements, compare three simulations and rerun the analysis in Python.'}</p>
+ <div class="meta">${tic?'TicNote Shadow AI &nbsp; / &nbsp; Independent prototype':'AtmosLab 4.0 &nbsp; / &nbsp; Research software'}</div>
+ <h1 tabindex="-1">${tic?'From AI summaries to active learning':'Checking wildfire simulations, hour by hour'}</h1>
+ <p class="lede">${tic?'At Mobvoi’s booth I showed visitors how TicNote’s Shadow assistant helped me summarize lectures, review concepts and work through homework. Later, I designed a prototype that asks students to predict what happens before they read the explanation.':'I built a Python workflow to compare three existing wildfire simulations with measured carbon monoxide. Across 716 matched hours in September, the simulation with triple the fire emissions came closer to the monthly average but made larger errors hour by hour.'}</p>
  ${tic?ticStudy:airStudy}`;
  if(tic)reviewTask();else compareAir();
  caseRoot.querySelector('h1').focus({preventScroll:true});window.scrollTo(0,0);return true
@@ -94,7 +94,7 @@ const airStudy=`
 <section class="air20" aria-labelledby="missTitle">
  <div class="meta">Missoula, Montana · September 2020 · MDT</div>
  <h2 id="missTitle">A closer average can hide larger errors</h2>
- <p>For carbon monoxide, tripling wildfire emissions shifted September’s mean bias from −43.4% to +8.8%. Yet the mean absolute error (MAE) grew from 123.90 to 142.57 ppb. Overestimates and underestimates can cancel in a monthly average. Try switching to the smoke episode or moving the time alignment by one hour.</p>
+ <p>For carbon monoxide, tripling wildfire emissions shifted September’s normalized mean bias from −43.4% to +8.8%. Yet the mean absolute error (MAE) grew from 123.90 to 142.57 ppb. Overestimates and underestimates can cancel in a monthly average. Try switching to the smoke episode or moving the time alignment by one hour.</p>
  <div class="filters20">
  <label>Pollutant<select id="species20"></select></label>
  <label>Window<select id="window20"><option value="month">Sep 1–30</option><option value="event">Sep 13–19</option></select></label>
