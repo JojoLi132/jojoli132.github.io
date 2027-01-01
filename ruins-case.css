@@ -1,0 +1,24 @@
+.actions21,.choose21,.nav21,.location21{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px}
+#caseStudy .actions21 .btn{color:white;text-decoration:none}
+.ruins21 summary{cursor:pointer;color:#174a88;font-weight:600;font-size:15px;overflow-wrap:anywhere;padding:10px 0}
+.keys21{margin:10px 0 20px}
+.inspect21{background:#eff4f9;border:1px solid #d1dfed;border-radius:18px;padding:clamp(12px,2vw,26px)}
+.duet21{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px}
+.choose21{margin-bottom:20px;gap:8px}
+.ruins21 button,.ruins21 select{font:inherit;font-size:15px;border:1px solid #b5c7d9;color:#142e4e;background:white;padding:9px 12px;border-radius:8px;cursor:pointer;max-width:100%}
+.ruins21 button:hover,.ruins21 button[aria-pressed=true],.ruins21 #play21{color:white;background:#132e4e}
+#still21{width:100%;height:auto;display:block;border-radius:9px}
+.nav21,.location21{justify-content:space-between;margin-top:12px;font-size:15px;gap:6px}
+.nav21 strong{flex:1;text-align:center}
+#detail21 h3{font-size:29px;line-height:1.15;margin:12px 0}
+#caseStudy #detail21 p{font-size:16px;line-height:1.55;margin:10px 0}
+.src21{border-top:1px solid #c4d3df;margin-top:14px}
+.src21 pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;background:#11252c;color:#d5f9ee;font:13px/1.6 Consolas,monospace;border-radius:9px;margin:0}
+.gridCheck21 label,.frameLabel21{display:grid;gap:6px;font-size:15px;font-weight:600;margin-top:14px}
+.ruins21 output{display:block;color:#126057;font-size:15px;margin-top:8px}
+.ruins21 .stage{margin-top:0}
+#frame21{width:100%;accent-color:#165397}
+.ruins21 table{border-collapse:collapse;width:100%;font-size:15px}
+.ruins21 th,.ruins21 td{border-bottom:1px solid #cbd8e6;text-align:right;padding:10px 3px}
+.ruins21 th:first-child{text-align:left}
+@media(max-width:900px){.duet21{grid-template-columns:minmax(0,1fr)}.choose21{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.choose21 button{padding:10px 2px;font-size:14px}.ruins21 table{font-size:13px}.actions21{gap:12px}.ruins21 .notes{grid-template-columns:minmax(0,1fr);gap:18px}}

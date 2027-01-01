@@ -2,7 +2,7 @@ const projects=[
 ['Python · NumPy · Oct 2026','Projection and model fitting','Rotate a projection axis to see how much variation survives in one dimension.',
 'In Ohio State’s introductory AI course, I implemented three steps of principal component analysis in a supplied framework. I computed the mean, built the covariance matrix and projected centered data onto the selected principal components.',
 'The framework handled eigendecomposition and visualization. I compared the projections of MNIST, Swiss roll and toy datasets. The rolled surface illustrates a limit of PCA. A linear projection can preserve directions of high variance without unfolding the surface.'],
-['CSE 3902 · C# · MonoGame','Starlight Ruins','On a five-person team, I built the map, two puzzle rooms and player animations. Play all nine locations in your browser.',
+['CSE 3902 · C# · MonoGame','Starlight Ruins','I built the map, puzzle layouts and player animations for our five-person game. Play it or inspect the code behind each scene.',
 'I designed the animation interface so teammates could request an action and a direction without tracking sprite coordinates. The player’s body stays anchored even when the sword extends beyond it.',
 'I verified 44 frames across 16 clips and ran 79 logic checks. Walking loops continuously. An attack stops on its final frame.'],
 ['C# · MonoGame · Sep 2026','Star Courier','I redesigned the character animations in my solo game so players could see which way they were moving.',
@@ -59,17 +59,19 @@ function show(i){
  if(i===1){renderExperience();return}
  if(i===2)content.innerHTML='<article class="about"><img class="portrait" src="xuanzhe.png" width="1254" height="1254" alt="Xuanzhe Li"><h3>From speech data to AI products</h3><p>I’m Xuanzhe, a computer science and engineering student at The Ohio State University in Columbus. I’m on the artificial intelligence track and expect to graduate in May 2027. My cumulative GPA is 3.7/4.0. My coursework includes artificial intelligence, database systems and operating systems.</p><p>At Mobvoi, I worked with speech data, helped coordinate marketing campaigns and demonstrated AI products to visitors at trade shows.</p><h3 class="focus">What interests me</h3><p>I’m interested in AI product design and how people decide which tools to use. I enjoy talking with users, finding out where they get stuck and thinking about how a product could fit more naturally into their work.</p><h3>Tools I use</h3><p>Python, NumPy, pandas, SQL, SQLite, Java, C, POSIX threads, C#, MonoGame, Git and Linux.</p><a class="link" href="mailto:li.13569@osu.edu">li.13569@osu.edu</a></article>';
  else projects.forEach(([meta,name,desc,...more],j)=>{
- let b=document.createElement('button');b.className='card';b.setAttribute('aria-label','Read about '+name);b.innerHTML='<div class="art"><canvas aria-hidden="true" data-art="'+(j+i*5)+'"></canvas></div><span class="plus" aria-hidden="true">+</span><div class="meta">'+meta+'</div><h3>'+name+'</h3><p>'+desc+'</p>';if(!i&&j===1){b.classList.add('feature');b.querySelector('.art').outerHTML='<div class="art cover"><img src="ruins/title.png" alt=""><span>Play in browser · Explore the game</span></div>'}
+ let b=document.createElement('button');b.className='card';b.setAttribute('aria-label','Read about '+name);b.innerHTML='<div class="art"><canvas aria-hidden="true" data-art="'+(j+i*5)+'"></canvas></div><span class="plus" aria-hidden="true">+</span><div class="meta">'+meta+'</div><h3>'+name+'</h3><p>'+desc+'</p>';if(!i&&j===1){b.classList.add('feature');b.querySelector('.art').outerHTML='<div class="art cover"><img src="ruins/title.png" alt=""><span>Nine locations · Browser edition</span></div>'}
 if(!i&&j===5){b.classList.add('atmos');b.querySelector('.art').outerHTML=atmosCover()}if(!i&&[6,7].includes(j))b.querySelector('.art').outerHTML=studyArt(j);
 const proof=evidenceCover(j,i);if(proof)b.querySelector('.art').outerHTML=proof;content.append(b);
- b.onclick=()=>{panel.querySelector('.body').innerHTML='<div class="meta">'+meta+'</div><h2 id="itemTitle">'+name+'</h2>'+[desc,...more].map(t=>'<p>'+t+'</p>').join('');if(!i&&j===1)gameDemo();if(!i&&j===0)pcaDemo();if(!i&&j>=6)studyDemo(j,panel.querySelector(".body"));if(!i)showEvidence(j,panel.querySelector(".body"));panel.showModal();panel.scrollTop=0}
+ b.onclick=()=>{panel.querySelector('.body').innerHTML='<div class="meta">'+meta+'</div><h2 id="itemTitle">'+name+'</h2>'+[desc,...more].map(t=>'<p>'+t+'</p>').join('');if(!i&&j===0)pcaDemo();if(!i&&j>=6)studyDemo(j,panel.querySelector(".body"));if(!i)showEvidence(j,panel.querySelector(".body"));panel.showModal();panel.scrollTop=0}
  });
 
  if(i===0){const cards=[...content.children];const divider=document.createElement('h3');divider.className='moreWork';divider.textContent='More coursework';for(const [k,label] of [[5,'Compare measurements'],[1,'Explore the game'],[7,'Test the SQL join']])cards[k].insertAdjacentHTML('beforeend','<span class="spot">'+label+'</span>');const duo=document.createElement('div');duo.className='duo';
  const tic=document.createElement('a');tic.href='#ticnote';tic.className='card';
  tic.innerHTML=`<div class="art"><svg viewBox="0 0 480 230" aria-hidden="true" style="background:#102e50"><g font-family="Segoe UI,Arial" fill="#fff"><text x="36" y="43" font-size="14" fill="#9de3da" letter-spacing="2">SHADOW AI  /  STUDY SESSION</text><text x="36" y="86" font-size="28">The queue is full. Who can move?</text><g font-size="17" text-anchor="middle"><text x="72" y="161" fill="#ffc48d">Take A</text><text x="413" y="161">Add D</text><path d="M132 155h-28m7 -6 -7 6 7 6M372 155h-28m7 -6 -7 6 7 6" stroke="white" stroke-width="2" fill="none"/>${['A','B','C'].map((x,i)=>'<rect x="'+(145+65*i)+'" y="125" width="57" height="59" rx="9" fill="'+(i===0?'#92e3d2':'#e3eefc')+'"/><text x="'+(174+65*i)+'" y="163" font-size="23" fill="#102e50">'+x+'</text>').join('')}</g></g></svg></div><div class="meta">Mobvoi · Student use case</div><h3>TicNote Shadow AI</h3><p>I demonstrated how Shadow could guide a study session. Try a walkthrough based on two operating systems lectures and my multithreading lab.</p><span class="spot">Try the study walkthrough →</span>`;
  const air=document.createElement('a');air.href='#atmoslab';air.className='card atmos';air.innerHTML=cards[5].innerHTML.replace('Compare measurements','Compare measurements →').replace(/<span class="plus".*?<\/span>/,'');
- duo.append(tic,air,cards[1],cards[7]);content.replaceChildren(duo,divider,...[6,8,0,2,3,4].map(k=>cards[k]))}
+ const gameLink=document.createElement('a');gameLink.className='card feature';gameLink.href='#starlight-ruins';
+ cards[1].querySelector('.plus')?.remove();gameLink.append(...cards[1].childNodes);
+ duo.append(tic,air,gameLink,cards[7]);content.replaceChildren(duo,divider,...[6,8,0,2,3,4].map(k=>cards[k]))}
  drawAll()
 }
 const pages=['#work','#experience','#about'];
@@ -80,58 +82,6 @@ panel.querySelector('button').onclick=()=>panel.close();panel.onclick=e=>{if(e.t
 function sampleFrame(ms,count,interval,loop){
   const frame = Math.floor(ms / interval);
   return loop ? frame % count : Math.min(frame,count-1);
-}
-function gameDemo(){
- const box=panel.querySelector('.body');
- tour(box);box.querySelector('#playerDemo').insertAdjacentHTML('afterend',`
- <div class="stage"><span class="sprite" aria-hidden="true"></span></div>
- <div class="controls"><label>Action<select id="action"><option>Idle</option><option selected>Walk</option><option>Attack</option><option>Damage</option></select></label>
- <label>Facing<select id="dir"><option>Down</option><option>Left</option><option selected>Right</option><option>Up</option></select></label><button id="play">Play</button></div>
- <small>Moss Scout · 44 frames. Select Attack and press Replay to repeat a swing.</small>
- <details><summary>Read my C# frame selector</summary><small>PlayerAnimationClip.cs · 41180ca</small><pre>public int FrameAt(double elapsedSeconds)
-{
-    ArgumentOutOfRangeException.ThrowIfNegativeOrZero(FrameCount);
-    if (!double.IsFinite(FrameSeconds) || FrameSeconds &lt;= 0)
-    {
-        throw new ArgumentOutOfRangeException(nameof(FrameSeconds));
-    }
-
-    if (!double.IsFinite(elapsedSeconds) || elapsedSeconds &lt; 0)
-    {
-        throw new ArgumentOutOfRangeException(nameof(elapsedSeconds));
-    }
-
-    double duration = DurationSeconds;
-    if (!Loops &amp;&amp; elapsedSeconds &gt;= duration)
-    {
-        return FrameCount - 1;
-    }
-
-    double timeInClip = elapsedSeconds;
-    if (Loops)
-    {
-        timeInClip %= duration;
-    }
-
-    int frameIndex = (int)(timeInClip / FrameSeconds);
-    return Math.Min(frameIndex, FrameCount - 1);
-}</pre></details><details><summary>Compare the browser implementation</summary><pre id="browserCode"></pre></details>`);
- box.querySelector('#browserCode').textContent=sampleFrame.toString();
- const action=box.querySelector('#action'),dir=box.querySelector('#dir'),play=box.querySelector('#play'),sprite=box.querySelector('.sprite');
- let start,id,running=false;
- function render(t){
-   const a=action.selectedIndex, [n,dt,loop]=[[2,450,true],[4,100,true],[3,90,false],[2,75,true]][a];
-   const f=sampleFrame(Math.max(0,t-start),n,dt,loop);
-   sprite.style.backgroundPosition=(-160*f)+'px '+(-160*(4*a+dir.selectedIndex))+'px';
-   if(!loop&&t-start>=n*dt){running=false;play.textContent='Replay'}
-   if(running)id=requestAnimationFrame(render);
- }
- function reset(active){cancelAnimationFrame(id);start=performance.now();running=active;play.textContent=active?'Pause':'Play';render(start)}
- action.onchange=dir.onchange=()=>reset(true);
- play.onclick=()=>{if(!running)reset(true);else{running=false;cancelAnimationFrame(id);play.textContent='Replay'}};
- reset(!matchMedia('(prefers-reduced-motion: reduce)').matches);
- panel.onclose=()=>{cancelAnimationFrame(id);panel.onclose=null};
- box.insertAdjacentHTML('beforeend',`<h3>One switch, one event</h3><p>In my keyboard test, the player pushes a block onto a rune at (440, 232). The vault must unlock once. Half a second later, with the block still on the rune, the event count must still be one.</p><small>CSE 3902 · Team 6 · PuzzleAcceptanceChecks.cs · Commit 96b10fb</small>`);
 }
 function pcaDemo(){
  const box=panel.querySelector('.body');

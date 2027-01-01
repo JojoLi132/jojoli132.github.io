@@ -20,35 +20,6 @@ const route=[
  ['Court reward room','Pick up supplies and return to the Court. Collected items stay collected.'],
  ['Prism Sanctuary','Defeat the Prism Guardian to reveal the Star Shard. Pick it up to finish the run.']
 ];
-function tour(box){
- const photos=['entrance-hall','quiet-water','shop','echo-workshop','switch-gallery','bomb-vault','starlamp-court','reward-room','prism-sanctuary'];
- panel.classList.add('game-view');
- panel.addEventListener('close',()=>panel.classList.remove('game-view'),{once:true});
- box.querySelector('p').insertAdjacentHTML('afterend',`<div class="gameLinks"><a class="btn" href="play/">Play in browser</a><a class="link" href="Starlight-Ruins-Windows.zip" download>Download game · 3.5 MB</a><a class="link" target="_blank" rel="noopener" href="ruins/checks.txt">View test results</a></div>
-<small>Play all nine locations in the silent browser edition. No installation needed. The optional Windows build requires .NET 8.</small>
-<details><summary>Controls and setup</summary><p>Move with WASD or the arrow keys. Attack with Z, open inventory with Tab and use items with Space. Press G for the map and Left Shift to dash after you buy the ability. F resets the puzzle block. P pauses, R restarts and Q quits.</p><a class="link" href="https://dotnet.microsoft.com/en-us/download/dotnet/8.0" target="_blank" rel="noopener">Get the .NET 8 Runtime</a></details>
-<h3>Inside the final build</h3>
-<a class="still" target="_blank" rel="noopener" href="ruins/map.png"><img src="ruins/map.png" alt="In-game map"></a>
-<div class="paging"><button type="button">Previous</button><strong aria-live="polite">Dungeon map</strong><button type="button">Next</button></div>
-<small>Captured in MonoGame · Select a room below or open the image at full size.</small><div class="route">${route.map(([n],i)=>'<button data-room="'+i+'">'+n+'</button>').join('')}</div><output class="hint" aria-live="polite"></output>
- <h3>My part in the final build</h3><p>I built the two puzzle rooms, checked room links and added the G-key map. It highlights the current room and shows which doors are open. I also fixed a bug where holding Space through a map or boss prompt could trigger a purchase or fire an item on return.</p>
- <h3>Player animation</h3><p>Try four directions and four actions using the original sprite sheet.</p><div id="playerDemo"></div>`);
- const btn=box.querySelectorAll('[data-room]');
- const still=box.querySelector('.still'),label=box.querySelector('.paging strong');
- let current=0;
- function display(k){
-  current=(k+10)%10;
-  const name=current===9?'Dungeon map':route[current][0];
-  still.href='ruins/'+(current===9?'map':photos[current])+'.png';
-  still.firstElementChild.src=still.href;still.firstElementChild.alt='Starlight Ruins · '+name;
-  label.textContent=name;
-  btn.forEach((c,n)=>c.setAttribute('aria-pressed',n===current));
-  box.querySelector('.hint').textContent=current===9?'The map marks the current room and shows which doors are open.':route[current][1]
- }
- const pages=box.querySelectorAll('.paging button');
- pages[0].onclick=()=>display(current-1);pages[1].onclick=()=>display(current+1);
- btn.forEach((b,i)=>b.onclick=()=>display(i));display(9)
-}
 function solveGrid(method,weight){
  const q=[{x:0,y:1,g:0,path:[]}],seen=new Set();
  while(q.length){

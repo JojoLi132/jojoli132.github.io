@@ -1,0 +1,114 @@
+Starlight Ruins | CSE 3902 Team 6
+Selected .NET test output from two team revisions. Counts refer to checks, not test files.
+
+--- 592a8ad ---
+Passed 40 shop purchase boundary checks.
+Passed 15 input transition checks.
+Passed 114 map input and layout checks.
+PASS: Workshop W exit reaches switch-gallery and stays there with held input.
+PASS: Workshop A exit reaches quiet-water and stays there with held input.
+PASS: Workshop D exit reaches starlamp-court and stays there with held input.
+PASS: Walk through to-water
+PASS: Quiet Water has no shortcut into the puzzle wing
+PASS: Walk through to-workshop
+PASS: The gate hint is hidden away from the Court gate
+PASS: The Court gate explains missing puzzles even when the player has a key
+PASS: The key alone cannot open the Court gate or be consumed
+PASS: Moving away hides the gate hint
+PASS: Walk through to-gallery
+PASS: Route 1: Workshop north entrance reaches Switch Gallery, not room two
+PASS: Walk through to-workshop
+PASS: Walk through to-gallery
+PASS: Switch gate starts closed
+PASS: Keyboard movement pushes the block onto the rune
+PASS: Gameplay detects the switch exactly once
+PASS: Resting on switch does not repeat completion
+PASS: The switch and key still require the bomb-wall puzzle
+PASS: F resets the block without restarting or undoing the switch puzzle
+PASS: Collect a real bomb pickup before entering vault
+PASS: Walk through to-vault
+PASS: Switch Gallery's west gate enters Bomb Vault on the east side
+PASS: Bomb wall starts closed before any bomb is placed
+PASS: Walking into the south wall without a bomb cannot return to Workshop
+PASS: Bomb Vault's east entrance has no return to Switch Gallery
+PASS: Item key places bomb but fuse does not open wall
+PASS: Wall stays closed before explosion
+PASS: Gameplay explosion opens bomb wall exactly once
+PASS: Explosion completion is not repeated
+PASS: Walk through to-workshop
+PASS: The opened south wall returns to room three
+PASS: Return uses Workshop's north arrival point
+PASS: Return does not bounce into another room
+PASS: Walk through to-gallery
+PASS: Revisit retains the local reset and switch completion
+PASS: Walk through to-workshop
+PASS: After both puzzles, the gate hint explains where to find the key
+PASS: The gate hint is hidden when the player can open the gate
+PASS: Walk through to-court
+PASS: Both puzzles and the key open the Court gate and spend one key
+PASS: Walk through to-workshop
+PASS: The shared Court gate stays open on the return trip
+PASS: R returns to Entrance Hall
+PASS: R closes both puzzle gates and restores the Court gate requirements
+PASS: R restores pushed block and collected bomb
+PASS: R clears bomb inventory and effects
+Passed 44 integrated puzzle acceptance checks.
+
+--- fc44a8c ---
+Passed 41 shop purchase boundary checks.
+Passed 15 input transition checks.
+Passed 119 map input and layout checks.
+PASS: Workshop W exit reaches switch-gallery and stays there with held input.
+PASS: Workshop A exit reaches quiet-water and stays there with held input.
+PASS: Workshop D exit reaches starlamp-court and stays there with held input.
+PASS: Walk through to-water
+PASS: Quiet Water has no shortcut into the puzzle wing
+PASS: Walk through to-workshop
+PASS: The gate hint is hidden away from the Court gate
+PASS: The Court gate explains missing puzzles even when the player has a key
+PASS: The key alone cannot open the Court gate or be consumed
+PASS: Moving away hides the gate hint
+PASS: Walk through to-gallery
+PASS: Route 1: Workshop north entrance reaches Switch Gallery, not room two
+PASS: Walk through to-workshop
+PASS: Walk through to-gallery
+PASS: Switch gate starts closed
+PASS: Show the original switch instructions until solved
+PASS: Keyboard movement pushes the block onto the rune
+PASS: Gameplay detects the switch exactly once
+PASS: The switch hint points to the open west gate
+PASS: Resting on switch does not repeat completion
+PASS: The switch and key still require the bomb-wall puzzle
+PASS: F resets the block without restarting or undoing the switch puzzle
+PASS: Collect a real bomb pickup before entering vault
+PASS: Walk through to-vault
+PASS: Switch Gallery's west gate enters Bomb Vault on the east side
+PASS: Bomb wall starts closed before any bomb is placed
+PASS: Walking into the south wall without a bomb cannot return to Workshop
+PASS: Bomb Vault's east entrance has no return to Switch Gallery
+PASS: Item key places bomb but fuse does not open wall
+PASS: Wall stays closed before explosion
+PASS: Keep bomb instructions while the fuse burns
+PASS: Gameplay explosion opens bomb wall exactly once
+PASS: The open wall hint points south to the Workshop
+PASS: Pause retains the open wall hint
+PASS: Explosion completion is not repeated
+PASS: Walk through to-workshop
+PASS: The opened south wall returns to room three
+PASS: Return uses Workshop's north arrival point
+PASS: Return does not bounce into another room
+PASS: Walk through to-gallery
+PASS: Revisit retains the local reset and switch completion
+PASS: The solved hint survives a block reset and revisit
+PASS: Walk through to-workshop
+PASS: After both puzzles, the gate hint explains where to find the key
+PASS: The gate hint is hidden when the player can open the gate
+PASS: Walk through to-court
+PASS: Both puzzles and the key open the Court gate and spend one key
+PASS: Walk through to-workshop
+PASS: The shared Court gate stays open on the return trip
+PASS: R returns to Entrance Hall
+PASS: R closes both puzzle gates and restores the Court gate requirements
+PASS: R restores pushed block and collected bomb
+PASS: R clears bomb inventory and effects
+Passed 50 integrated puzzle acceptance checks.
