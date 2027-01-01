@@ -15,10 +15,7 @@ const projects=[
 'Our team combined user research with a review of existing products to design and prototype a tactile puzzle for children. We tested the prototype at a local elementary school.',
 'I co-authored our 46-page design report, which documented the prototype and the team’s approach to testing it with children.']
 ];
-projects.push(['Python · pandas · WebR','AtmosLab','I compared three wildfire emissions scenarios with air quality measurements in Missoula. Which model comes closest depends on the dates you choose.',
-'I built a local workspace for comparing atmospheric measurements with published model outputs. I checked for duplicates and kept hours with an observation and all three simulations.',
-'The model labels an hourly average at 10:30. I matched it to the hour beginning at 10:00, then checked how the results changed when I shifted the match forward one hour.',
-'I added a local Qwen model to select analysis routines. Python checks units, species and time windows. Saved inputs and settings let me repeat a calculation.']);
+projects.push(['Python · pandas · WebR · Qwen','AtmosLab','I built a local workspace for atmospheric data. Explore a month of wildfire smoke observations and see why a better monthly average can hide larger hourly errors.']);
 projects.push(...studies);
 const experience=[
  {
@@ -65,7 +62,7 @@ function show(i){
  let b=document.createElement('button');b.className='card';b.setAttribute('aria-label','Read about '+name);b.innerHTML='<div class="art"><canvas aria-hidden="true" data-art="'+(j+i*5)+'"></canvas></div><span class="plus" aria-hidden="true">+</span><div class="meta">'+meta+'</div><h3>'+name+'</h3><p>'+desc+'</p>';if(!i&&j===1){b.classList.add('feature');b.querySelector('.art').outerHTML='<div class="art cover"><img src="ruins/title.png" alt=""><span>Play in browser · Explore the game</span></div>'}
 if(!i&&j===5){b.classList.add('atmos');b.querySelector('.art').outerHTML=atmosCover()}if(!i&&[6,7].includes(j))b.querySelector('.art').outerHTML=studyArt(j);
 const proof=evidenceCover(j,i);if(proof)b.querySelector('.art').outerHTML=proof;content.append(b);
- b.onclick=()=>{panel.querySelector('.body').innerHTML='<div class="meta">'+meta+'</div><h2 id="itemTitle">'+name+'</h2>'+[desc,...more].map(t=>'<p>'+t+'</p>').join('');if(!i&&j===1)gameDemo();if(!i&&j===0)pcaDemo();if(!i&&j===5){atmosDemo();panel.querySelector('.body p').insertAdjacentHTML('afterend','<p class="takeaway">For September 13–19, the baseline model underestimated carbon monoxide by 40.2% across 168 matched hours. Across all 716 matched hours in September, the gap was 43.4%. The choice of hours belongs alongside the result.</p>')}if(!i&&j>=6)studyDemo(j,panel.querySelector(".body"));if(!i)showEvidence(j,panel.querySelector(".body"));panel.showModal();panel.scrollTop=0}
+ b.onclick=()=>{panel.querySelector('.body').innerHTML='<div class="meta">'+meta+'</div><h2 id="itemTitle">'+name+'</h2>'+[desc,...more].map(t=>'<p>'+t+'</p>').join('');if(!i&&j===1)gameDemo();if(!i&&j===0)pcaDemo();if(!i&&j>=6)studyDemo(j,panel.querySelector(".body"));if(!i)showEvidence(j,panel.querySelector(".body"));panel.showModal();panel.scrollTop=0}
  });
 
  if(i===0){const cards=[...content.children];const divider=document.createElement('h3');divider.className='moreWork';divider.textContent='More coursework';for(const [k,label] of [[5,'Compare measurements'],[1,'Explore the game'],[7,'Test the SQL join']])cards[k].insertAdjacentHTML('beforeend','<span class="spot">'+label+'</span>');const duo=document.createElement('div');duo.className='duo';

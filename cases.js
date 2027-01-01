@@ -6,9 +6,9 @@ function caseView(hash){
  caseRoot.replaceChildren();
  if(!active)return false;
  caseRoot.innerHTML=`<div class="caseNav"><a href="#work">← Selected projects</a><a href="#${tic?'atmoslab':'ticnote'}">${tic?'AtmosLab':'TicNote'} →</a></div>
- <div class="meta">${tic?'TicNote Shadow AI &nbsp; / &nbsp; Product demonstration':'AtmosLab &nbsp; / &nbsp; Environmental data analysis'}</div>
- <h1 tabindex="-1">${tic?'From lecture notes to homework':'When does the wildfire model fit best?'}</h1>
- <p class="lede">${tic?'Shadow is TicNote’s AI assistant. At Mobvoi’s booth, I showed visitors how I used it to summarize course material, guide my review and help me work through homework questions.':'I compared three wildfire emissions scenarios with observations in Missoula, Montana. Tripling emissions cut the absolute percentage error in mean carbon monoxide from 43.4% to 8.8% for September 2020. For September 13–19 alone, it rose from 40.2% to 51.2%.'}</p>
+ <div class="meta">${tic?'TicNote Shadow AI &nbsp; / &nbsp; Product demonstration':'AtmosLab 4.0 &nbsp; / &nbsp; Research software'}</div>
+ <h1 tabindex="-1">${tic?'From lecture notes to homework':'Checking wildfire simulations, hour by hour'}</h1>
+ <p class="lede">${tic?'Shadow is TicNote’s AI assistant. At Mobvoi’s booth, I showed visitors how I used it to summarize course material, guide my review and help me work through homework questions.':'I built AtmosLab to trace a figure back to its data, time window and calculation. Here you can explore hourly measurements, compare three simulations and rerun the analysis in Python.'}</p>
  ${tic?ticStudy:airStudy}`;
  if(tic)reviewTask();else compareAir();
  caseRoot.querySelector('h1').focus({preventScroll:true});window.scrollTo(0,0);return true
@@ -85,25 +85,95 @@ function reviewTask(){
  }
  steps.forEach((b,j)=>b.onclick=()=>showStep(j));showStep(0)
 }
-const airStudy=`<div class="lab air"><div class="airTop"><label>Pollutant<select id="poll">${Object.keys(readings).map(k=>'<option>'+k+'</option>').join('')}</select></label>
-<label>Emissions scenario<select id="model"><option value="3xGFAS">3× GFAS</option><option>GFAS</option><option>NoBB</option></select></label>
-<a download="AtmosLab-Missoula-2020.csv" id="csv">Download means ↓</a></div>
-<div id="result" aria-live="polite"></div><small>The bars show mean concentrations for September 2020. Both panels share a zero baseline and scale. NoBB excludes wildfire emissions, GFAS uses the baseline inventory and 3× GFAS triples wildfire emissions.</small></div>
-<div class="notes"><h2>How I built it</h2><div><h3>Match hours before averaging</h3><p>I checked for duplicates and kept only hours with an observation and all three simulations. I aligned a model timestamp of 10:30 with the hour starting at 10:00 and tested a one-hour shift. Coverage varies by pollutant, so each plot reports its own sample size.</p>
-<h3>Separate language from calculation</h3><p>In my local workspace, Qwen selects an analysis routine. Python validates the pollutant, units and time window. I save the inputs and settings to repeat the calculation. This page uses exported means so you can check the arithmetic in the CSV.</p>
-<h3>Read the difference carefully</h3><p>Signed bias here equals 100 × (model mean − observed mean) ÷ observed mean. A smaller difference between means can hide large hourly errors. The September sample includes the smoke episode. Next, I would compare hourly absolute errors during the episode with those during the rest of the month.</p>
-<p><a href="https://doi.org/10.5281/zenodo.18209325" target="_blank" rel="noopener">Published data · Lixu Jin, Zenodo ↗</a></p></div></div>`;
-function compareAir(){
- const poll=document.querySelector('#poll'),model=document.querySelector('#model');
- let csv=['Pollutant,September 2020 window,Matched hours,Observed,NoBB,GFAS,3xGFAS'];
- for(const [k,v] of Object.entries(readings))for(const [w,d] of Object.entries(v))csv.push([k,w==='event'?'13-19':'All matched',d.n,...series.map(s=>d[s])].join(','));
- document.querySelector('#csv').href='data:text/csv;charset=utf-8,'+encodeURIComponent('\uFEFF'+csv.join('\r\n'));
- function render(){
- const data=readings[poll.value],m=model.value,rows=[data.event,data.overlap],max=Math.max(...rows.flatMap(d=>series.map(s=>d[s])));
- const bias=(d,s)=>100*(d[s]/d.Observed-1);
- document.querySelector('#result').innerHTML='<div class="plots">'+rows.map((d,i)=>`<section><h3>${i?'September overall':'Sep 13–19'}</h3><small>${d.n} matched hours · ${poll.value}</small>
- ${series.map((s,j)=>`<div class="barrow ${s===m?'chosen':''}"><span>${s}</span><div><i style="width:${100*d[s]/max}%;background:${hues[j]}"></i></div><b>${d[s].toFixed(2)}</b></div>`).join('')}
- <strong>${m} · ${Math.abs(bias(d,m)).toFixed(1)}% ${bias(d,m)>0?'above':'below'} observed</strong></section>`).join('')+'</div><p class="finding">'+rows.map((d,i)=> (i?'Across September':'During the episode')+', '+series.slice(1).sort((a,b)=>Math.abs(bias(d,a))-Math.abs(bias(d,b)))[0]+' comes closest to the observed mean.').join(' ')+'</p>';
+const airStudy=`
+<section class="air20" aria-labelledby="missTitle">
+ <div class="meta">Missoula, Montana · September 2020 · MDT</div>
+ <h2 id="missTitle">A closer average can hide larger errors</h2>
+ <p>For carbon monoxide, tripling wildfire emissions shifted September’s mean bias from −43.4% to +8.8%. Yet the mean absolute error (MAE) grew from 123.90 to 142.57 ppb. Overestimates and underestimates can cancel in a monthly average. Try switching to the smoke episode or moving the time alignment by one hour.</p>
+ <div class="filters20">
+ <label>Pollutant<select id="species20"></select></label>
+ <label>Window<select id="window20"><option value="month">Sep 1–30</option><option value="event">Sep 13–19</option></select></label>
+ <label>Model time<select id="align20"><option value="start">10:30 → 10:00</option><option value="end">10:30 → 11:00</option></select></label>
+ <label>Compare with observations<select id="scenario20"><option value="3xGFAS">3× GFAS</option><option>GFAS</option><option>NoBB</option></select></label>
+ </div>
+ <div id="chart20" role="status">Loading hourly measurements…</div>
+ <div id="scrub20" hidden><label for="hour20">Inspect an hour</label><input id="hour20" type="range" min="0" step="1"><output id="read20" for="hour20"></output></div>
+ <div id="scores20" aria-live="polite"></div>
+ <small>GFAS uses baseline fire emissions. 3× GFAS triples them. NoBB excludes biomass burning. The scores use only hours with an observation and all three simulations. The chart leaves gaps where a series has no value.</small>
+ <div class="links20"><a href="atmos-scores.csv" download>All 84 results · CSV ↓</a><a href="AtmosLab-replay.zip" download>Python + input data · ZIP ↓</a><button id="reset20">Reset view</button></div>
+</section>
+<section class="notes"><div><div class="meta">01 / Data quality</div><h2>Which hour is 10:30?</h2></div><div>
+<p>The archive’s rounded hour field had repeated keys within each scenario. I used the original half-hour timestamps and aligned them to the start of the hour. I also reran the match at the end of the hour to measure the effect of that choice.</p>
+<h3>One discrepancy I kept open</h3>
+<p>The archived observation at 10:00 MDT on September 14 is 921.027 ppb CO. <a href="https://doi.org/10.5194/acp-26-11047-2026">Jin et al.</a> report a peak of 800 ppb. I flagged the Figure 8 comparison for review. The difference alone does not tell me whether filtering or a data version explains it.</p>
+<p class="sourceNote">Data · <a href="https://doi.org/10.5281/zenodo.18209325">Lixu Jin, Missoula wildfire archive (2026)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. I aligned and scored existing model outputs. The windows above are my own comparisons.</p>
+</div></section>
+<section class="notes"><div><div class="meta">02 / Python</div><h2>Replay the calculation</h2></div><div>
+<p>My pandas pipeline joins each scenario to the observation grid. A second implementation in <code>review.py</code> reads the CSVs with Python’s standard library and checks the timestamps, missing values and error metrics independently.</p>
+<details class="code20" open><summary>engine.py · pairing and scoring</summary><pre><code>m.Time_MDT+=pd.Timedelta(minutes=-30 if c[&#x27;align&#x27;]==&#x27;start&#x27; else 30)
+m[k]=numeric(m)
+x=x.join(m.pivot(index=&#x27;Time_MDT&#x27;,columns=&#x27;Scenario&#x27;,values=k))
+z=x.dropna()
+if z.empty:raise ValueError(&#x27;No complete observation–model pairs.&#x27;)
+if len(z)&lt;stats[&#x27;n&#x27;]:notes[&#x27;PAIR_LOSS&#x27;]=f&#x27;{len(z)} hours complete across all scenarios. Scores use only those hours.&#x27;
+denom=z.Observed.sum()
+if not denom:notes[&#x27;ZERO_SUM&#x27;]=&#x27;Observed sum is zero. NMB undefined.&#x27;
+for s in z.columns[1:]:
+    e=z[s]-z.Observed
+    scores[s]=dict(n=len(e),observed=float(z.Observed.mean()),mean=float(z[s].mean()),MAE=float(e.abs().mean()),
+        RMSE=float((e**2).mean()**.5),NMB=float(100*e.sum()/denom) if denom else None)</code></pre></details>
+<p>Extract the <a href="AtmosLab-replay.zip" download>replay package</a> and run <code>python replay.py</code> with pandas installed. The package includes the two source CSVs, the original calculation functions, the verifier and a small script for this page. Compare the regenerated scores with the <a href="atmos-scores.csv" download>reference CSV</a>.</p>
+</div></section>
+<section class="notes"><div><div class="meta">03 / Workspace</div><h2>Inside AtmosLab 4.0</h2></div><div>
+<p>I built a local workspace to inspect measurements, edit figures, save runs and track unresolved questions. A local Qwen2.5 1.5B model suggests a diagnostic. Python checks the selected data and computes the result. These are saved runs from the desktop app.</p>
+<div class="screenTabs20"><button aria-pressed="true">Toolik · AI check</button><button aria-pressed="false">KCMP · Regression</button></div><div id="capture20"></div>
+<h3>Cross-checking the statistics</h3><p>For the <a href="https://doi.org/10.5281/zenodo.15610199">ALPACA supplement</a>, I compared six regression fits in WebR and NumPy. The 18 values for intercepts, slopes and adjusted R² agreed within 10⁻¹⁰. Each fit used only five or six components. Agreement checks the calculation, not the strength of the evidence.</p>
+<p>My local validation log records 32 tests passing and eight analysis packages replayed in temporary folders on the same machine. The research figures remain drafts.</p>
+</div></section>`;
+const airColumns20=['Observed','NoBB','GFAS','3xGFAS'];
+function airScore20(rows,idx){
+ const n=rows.length,avg=f=>rows.reduce((a,r)=>a+f(r),0)/n,d=r=>r[idx]-r[0],obs=avg(r=>r[0]);
+ return {n,obs,mean:avg(r=>r[idx]),bias:100*avg(d)/obs,mae:avg(r=>Math.abs(d(r))),rmse:Math.sqrt(avg(r=>d(r)**2))};
+}
+function trace20(rows,col,x,y){
+ let pen=false,path='';
+ rows.forEach((r,i)=>{if(r[col]===null){pen=false;return}path+=(pen?'L':'M')+x(i).toFixed(2)+' '+y(r[col]).toFixed(2);pen=true});return path
+}
+async function compareAir(){
+ const get=id=>caseRoot.querySelector('#'+id+'20'),panel=get('chart'),cap=get('capture');
+ const saved=[
+ ['atmos-toolik.png','Toolik run 9 · Missing variable','I asked for the mean CO concentration. The selected snapshot included four other compounds. The model initially suggested an unrelated routine, but the data check caught the missing column and returned no estimate.','https://doi.org/10.5194/acp-22-14037-2022'],
+ ['atmos-kcmp.png','KCMP run 8 · Seasonal fits','For summer 2010, the major-axis fit of acetone against methanol gave a slope of 0.1121 across 1,800 pairs. The exploratory 95% interval was 0.0920–0.1319 from 1,000 day-level resamples. Changing to standardized major axis gave 0.1978. I kept the methods separate.','https://doi.org/10.5194/acp-13-3379-2013']
+ ];
+ const tabs=[...caseRoot.querySelectorAll('.screenTabs20 button')];
+ function capture(i){const [file,title,desc,ref]=saved[i];tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));cap.innerHTML='<a target="_blank" rel="noopener" href="'+file+'"><img loading="lazy" src="'+file+'" alt="'+title+' — open full screenshot"></a><h3>'+title+'</h3><p>'+desc+'</p><a href="'+ref+'">Related study ↗</a>'}
+ tabs.forEach((b,i)=>b.onclick=()=>capture(i));capture(0);
+ let data;
+ try{const resp=await fetch('atmos-hours.json');if(!resp.ok)throw Error();data=await resp.json()}catch{panel.textContent='Hourly data could not load. The results CSV and replay package are available below.';return}
+ if(!panel.isConnected)return;
+ const sp=get('species'),win=get('window'),align=get('align'),scenario=get('scenario'),slider=get('hour'),fmt=x=>x===null?'missing':x.toFixed(2);
+ Object.keys(data.hourly).forEach(k=>sp.add(new Option(k,k)));
+ const date=i=>'Sep '+(1+Math.floor(i/24))+' · '+String(i%24).padStart(2,'0')+':00 MDT';
+ function render(reset){
+ const start=win.value==='month'?0:288, length=start?168:720,rows=data.hourly[sp.value][align.value].slice(start,start+length),model=data.columns.indexOf(scenario.value),unit=sp.value.split('(')[1].slice(0,-1);
+ const valid=rows.filter(r=>r.every(v=>v!==null)),scores=data.columns.map((k,i)=>airScore20(valid,i)),best=key=>data.columns.slice(1).sort((a,b)=>Math.abs(scores[data.columns.indexOf(a)][key])-Math.abs(scores[data.columns.indexOf(b)][key]))[0];
+ const narrow=panel.clientWidth<550,w=narrow?340:900,h=narrow?222:285,left=narrow?43:58,top=14,base=h-32;
+ const vals=rows.flatMap(r=>[r[0],r[model]]).filter(x=>x!==null),hi=Math.max(...vals)*1.04,lo=Math.min(0,...vals),x=i=>left+(w-left-9)*i/(length-1),y=v=>base-(v-lo)*(base-top)/(hi-lo);
+ let svg='<svg role="img" aria-label="Hourly '+sp.value+' observations and '+scenario.value+'" viewBox="0 0 '+w+' '+h+'">';
+ for(let i=0;i<=4;i++){let v=lo+(hi-lo)*i/4;svg+='<path stroke="#dce6ed" d="M'+left+' '+y(v)+'H'+(w-9)+'"/><text x="'+(left-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+Number(v.toPrecision(3))+'</text>'}
+ for(const day of (start?[0,2,4,6]:[0,7,14,21,28]))svg+='<text x="'+x(day*24)+'" y="'+(h-8)+'" text-anchor="'+(day>=28?'end':'middle')+'">Sep '+(1+start/24+day)+'</text>';
+ for(const col of [model,0])svg+='<path fill="none" stroke="'+(col?'#c44f22':'#0d6372')+'" stroke-width="'+(narrow?1.15:1.8)+'" stroke-linejoin="round" d="'+trace20(rows,col,x,y)+'"/>';
+ panel.innerHTML='<div class="legend20"><b>Observed</b><b>'+scenario.value+'</b><span>'+sp.value+' · '+valid.length+' / '+length+' matched hours</span></div>'+svg+'<path id="mark20" stroke="#122e50" stroke-dasharray="4 3"/></svg>';
+ get('scrub').hidden=false;slider.max=length-1;
+ if(reset)slider.value=rows.reduce((p,r,i)=>(r[0]??-Infinity)>(rows[p][0]??-Infinity)?i:p,0);
+ function inspect(){let i=+slider.value,r=rows[i];get('mark').setAttribute('d','M'+x(i)+' '+top+'V'+base);get('read').textContent=date(i+start)+' · Observed '+fmt(r[0])+' · '+scenario.value+' '+fmt(r[model])+' '+unit;slider.setAttribute('aria-valuetext',get('read').textContent)}
+ slider.oninput=inspect;inspect();
+ panel.querySelector('svg').onpointerdown=e=>{const bounds=e.currentTarget.getBoundingClientRect();slider.value=Math.round(((e.clientX-bounds.left)*w/bounds.width-left)*(length-1)/(w-left-9));inspect()};
+ get('scores').innerHTML='<p><b>'+best('bias')+'</b> has the smallest absolute mean bias. <b>'+best('mae')+'</b> has the lowest hourly MAE.</p><div class="tab20"><table><caption>Paired observations average '+fmt(scores[0].obs)+' '+unit+'.</caption><thead><tr><th>Scenario</th><th>Mean</th><th>Bias</th><th>MAE</th><th>RMSE</th></tr></thead><tbody>'+airColumns20.slice(1).map(k=>{const v=scores[data.columns.indexOf(k)];return '<tr class="'+(k===scenario.value?'picked20':'')+'"><th scope="row">'+k+'</th><td>'+fmt(v.mean)+'</td><td>'+(v.bias>0?'+':'')+v.bias.toFixed(1)+'%</td><td>'+fmt(v.mae)+'</td><td>'+fmt(v.rmse)+'</td></tr>'}).join('')+'</tbody></table></div><small>Bias = 100 × sum of hourly errors ÷ sum of observations. MAE averages absolute errors. RMSE gives more weight to large misses. Mean, MAE and RMSE are in '+unit+'.</small>';
  }
- poll.onchange=model.onchange=render;render()
+ sp.onchange=win.onchange=()=>render(true);scenario.onchange=align.onchange=()=>render(false);
+ const screenWidth=window.matchMedia('(max-width:620px)');
+ const resizeAir=()=>{if(panel.isConnected)render(false);else screenWidth.removeEventListener('change',resizeAir)};
+ screenWidth.addEventListener('change',resizeAir);
+ get('reset').onclick=()=>{[sp,win,align,scenario].forEach(s=>s.selectedIndex=0);render(true)};render(true)
 }
