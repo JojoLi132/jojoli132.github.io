@@ -6,28 +6,61 @@ function caseView(hash){
  caseRoot.replaceChildren();
  if(!active)return false;
  caseRoot.innerHTML=`<div class="caseNav"><a href="#work">← Selected projects</a><a href="#${tic?'atmoslab':'ticnote'}">${tic?'AtmosLab':'TicNote'} →</a></div>
- <div class="meta">${tic?'TicNote &nbsp; / &nbsp; Independent product analysis':'AtmosLab &nbsp; / &nbsp; Environmental data analysis'}</div>
- <h1 tabindex="-1">${tic?'A request or a deadline?':'When does the wildfire model fit best?'}</h1>
- <p class="lede">${tic?'I demonstrated TicNote at CES and WAIC. This independent design exercise explores a risk in meeting summaries. A suggested deadline can look like a commitment.':'I compared three wildfire emissions scenarios with observations in Missoula, Montana. Tripling emissions cut the absolute percentage error in mean carbon monoxide from 43.4% to 8.8% for September 2020. For September 13–19 alone, it rose from 40.2% to 51.2%.'}</p>
+ <div class="meta">${tic?'TicNote Shadow AI &nbsp; / &nbsp; Product demonstration':'AtmosLab &nbsp; / &nbsp; Environmental data analysis'}</div>
+ <h1 tabindex="-1">${tic?'From lecture notes to homework':'When does the wildfire model fit best?'}</h1>
+ <p class="lede">${tic?'Shadow is TicNote’s AI assistant. At Mobvoi’s booth, I showed visitors how I used it to summarize course material, guide my review and help me work through homework questions.':'I compared three wildfire emissions scenarios with observations in Missoula, Montana. Tripling emissions cut the absolute percentage error in mean carbon monoxide from 43.4% to 8.8% for September 2020. For September 13–19 alone, it rose from 40.2% to 51.2%.'}</p>
  ${tic?ticStudy:airStudy}`;
  if(tic)reviewTask();else compareAir();
  caseRoot.querySelector('h1').focus({preventScroll:true});window.scrollTo(0,0);return true
 }
-const ticStudy=`<div class="spread"><section><h2>From transcript to task</h2><p><a href="https://ticnote.com/en/features/recording-transcription" target="_blank" rel="noopener">TicNote Cloud</a> turns recordings into transcripts, summaries and action items. Before sharing a task list, a project lead needs to check who agreed to each task and when it is due.</p><p>My proposal pairs a draft task with its source. A tentative date stays open until someone confirms it. Try resolving the conflict below.</p></section>
-<section class="lab"><div class="meta">Review prototype · fictional meeting</div>
-<blockquote><b>01:14 &nbsp; Alex</b>“Could you send the supplier quote by Friday?”<b>01:22 &nbsp; Sam</b>“I can send it, but I need to check the figures before I promise a date.”</blockquote>
-<div class="draft"><small>Draft action item</small><strong>Sam · Send the supplier quote by Friday</strong></div>
-<div class="choices"><button>Keep Friday</button><button>Leave date open</button></div><div role="status" id="decision">Which deadline does the transcript support?</div></section></div>
-<div class="notes"><h2>What I would test</h2><div><h3>Review only the uncertain parts</h3><p>Opening a full transcript for every task slows a team down. I would show a short excerpt when a proposed date is followed by a qualification. The reviewer could keep, edit or remove the date before sharing. A missed qualification remains a risk, so the original recording should always be one tap away.</p>
-<h3>Compare two review flows</h3><p>Give project leads equivalent fictional meetings in randomized order. In one flow they review a draft with a link to the transcript. In the other they also see the relevant lines inline. Include firm commitments, tentative requests and corrections. Have two reviewers independently label the supported owners and dates first.</p>
-<h3>Decide whether to ship</h3><p>Count unsupported owners or dates per 100 shared tasks. Also track median review time and how often people delete correct dates. I would advance the design only if errors fall without a meaningful slowdown or loss of valid details. These are proposed measures. The example is fictional and the experiment has yet to run.</p></div></div>`;
+const ticStudy=`
+<section class="studyWalk" aria-labelledby="walkTitle">
+ <div class="meta">Interactive walkthrough · Database systems</div>
+ <h2 id="walkTitle">Why did a class disappear?</h2>
+ <p>Try a SQL problem from my Fit-4-Life coursework. This example uses scripted notes and responses, with no live connection to Shadow.</p>
+ <div class="studyPair">
+  <section class="notebook"><div class="noteLabel">Sample notes / SQL joins</div>
+   <p>Our gym schedule lists <strong>149 sessions</strong>. Only 148 have at least one registration that hasn’t been canceled.</p>
+   <div class="sessionTable"><span>Class</span><span>Members</span><b>Yoga</b><b>3</b><b>Boxing</b><b>0</b><b>Cycling</b><b>2</b></div>
+   <small>Three illustrative rows</small>
+   <p>An inner join keeps matching rows. A left join also keeps every row from the left table, filling missing values on the right with NULL.</p>
+   <p>COUNT(*) counts rows. COUNT(member_id) skips missing member IDs.</p>
+  </section>
+  <section class="studyAction"><div class="studySteps" role="group" aria-label="Study activity"><button>1. Summary</button><button>2. Review</button><button>3. Practice</button></div><div id="studyOutput" aria-live="polite"></div></section>
+ </div>
+</section>
+<section class="notes"><div><div class="meta">My role at Mobvoi</div><h2>At the booth</h2></div><div>
+ <p>At the World Artificial Intelligence Conference in Shanghai and CES in Las Vegas, I demonstrated TicNote and answered visitors’ questions. As a computer science student, I could explain Shadow through a routine I know well, from reviewing a lecture to getting unstuck on homework.</p>
+ <p>My role was to show visitors how they could use the product. I created this interactive example separately for my portfolio.</p>
+ <a href="#experience">See my work at Mobvoi →</a></div></section>
+<section class="notes"><div><div class="meta">Product analysis</div><h2>What makes a study tool useful?</h2></div><div>
+ <h3>Give students a reason to return</h3><p>A summary is easy to show in a short demo. The harder question is why a student would reopen the notes that evening. My hypothesis is that a question based on the same material gives them a reason to come back and check what they remember.</p>
+ <h3>Let the student choose how much help to get</h3><p>In this walkthrough, students can ask for a hint before reading the explanation. That leaves room for the student to try the problem. Someone who already understands the concept can skip the hint.</p>
+ <h3>How I’d test the idea</h3><p>I’d randomly assign students to a summary alone or the same summary with guided practice. The next day, I’d ask both groups to solve a new join problem without hints. I’d compare correct answers and time spent reviewing to see whether the extra step was worth it.</p>
+ <p class="sourceNote">Product references · <a href="https://userguide.ticnote.com/app/projects-shadow" target="_blank" rel="noopener">Shadow AI guide ↗</a> · <a href="https://ticnote.com/en/blog/transcription-in-your-study" target="_blank" rel="noopener">TicNote’s study workflow ↗</a></p>
+</div></section>`;
 function reviewTask(){
- const out=document.querySelector('#decision'),btns=caseRoot.querySelectorAll('.choices button');
- btns.forEach((b,i)=>b.onclick=()=>{
- btns.forEach(x=>x.setAttribute('aria-pressed',x===b));
- caseRoot.querySelector('.draft strong').textContent=i?'Sam · Send the supplier quote · Date pending':'Sam · Send the supplier quote by Friday';
- out.textContent=i?'Sam agreed to the task. Ask Sam to confirm timing before assigning a deadline.':'Friday was Alex’s request. Sam did not commit to that date. Try leaving the deadline open.';
- })
+ const steps=[...caseRoot.querySelectorAll('.studySteps button')],out=caseRoot.querySelector('#studyOutput');
+ let answer=-1,hint=false,solution=false;
+ function showStep(i){
+  steps.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+  if(i===0)out.innerHTML=`<small>Student prompt</small><h3>Summarize the issue in two sentences.</h3><p>An inner join hides Boxing because it has no matching registrations. Start with the session list and use a left join to keep all 149 sessions, including the empty one.</p><button class="studyNext">Check my understanding →</button>`;
+  if(i===1)out.innerHTML=`<small>Quick check</small><h3>Which table goes on the left if we need every class?</h3><div class="studyQuiz">${['Registrations','Sessions'].map((s,j)=>'<button aria-pressed="'+(answer===j)+'">'+s+'</button>').join('')}</div><p>${answer===0?'That would preserve the registrations. Boxing has none. Which table still lists it?':answer===1?'Exactly. Sessions contains Boxing even when nobody has registered. Now check how you count members.':'Think about which table contains all 149 rows.'}</p><button class="studyNext">Try a practice problem →</button>`;
+  if(i===2)out.innerHTML=`<small>Homework help</small><h3>Boxing is back, but why does its count say 1?</h3><p>The query uses a left join and COUNT(*). Try to explain what it counted.</p>
+  <div class="studyQuiz"><button aria-expanded="${hint}">${hint?'Hide hint':'Get a hint'}</button><button aria-expanded="${solution}">${solution?'Hide explanation':'Explain why'}</button></div>
+  ${hint?'<p><b>Hint</b> · Look at the row for Boxing. Does it have a member ID?</p>':''}
+  ${solution?'<p>COUNT(*) counts the row that the left join kept for Boxing. COUNT(r.member_id) skips its NULL value, so the count is zero. Here r stands for registrations.</p>':''}
+  <button class="studyNext">Start over ↺</button>`;
+  out.querySelectorAll('.studyQuiz button').forEach((b,j)=>b.onclick=()=>{
+   if(i===1)answer=j;else if(j===0)hint=!hint;else solution=!solution;
+   showStep(i);out.querySelectorAll('.studyQuiz button')[j].focus({preventScroll:true});
+  });
+  out.querySelector('.studyNext').onclick=()=>{
+   if(i===2){answer=-1;hint=false;solution=false}
+   const next=(i+1)%3;showStep(next);steps[next].focus()
+  }
+ }
+ steps.forEach((b,j)=>b.onclick=()=>showStep(j));showStep(0)
 }
 const airStudy=`<div class="lab air"><div class="airTop"><label>Pollutant<select id="poll">${Object.keys(readings).map(k=>'<option>'+k+'</option>').join('')}</select></label>
 <label>Emissions scenario<select id="model"><option value="3xGFAS">3× GFAS</option><option>GFAS</option><option>NoBB</option></select></label>
