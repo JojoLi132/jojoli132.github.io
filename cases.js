@@ -1,5 +1,6 @@
 const caseRoot=document.querySelector('#caseStudy');
 function caseView(hash){
+ if(hash==='#queue'){queueCase26();return true}
  if(hash==='#models'){modelsCase25();return true}
  if(hash==='#shortcut'){searchCase24();return true}
  if(hash==='#fit-4-life'){fitCase();return true}

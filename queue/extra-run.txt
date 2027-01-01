@@ -1,0 +1,6 @@
+cv capacity=1 items=100003 missing=0 duplicate=0 invalid=0 sequential_fifo=PASS
+cv capacity=3 items=100003 missing=0 duplicate=0 invalid=0 sequential_fifo=PASS
+cv capacity=100 items=100003 missing=0 duplicate=0 invalid=0 sequential_fifo=PASS
+sem capacity=1 items=100003 missing=0 duplicate=0 invalid=0 sequential_fifo=PASS
+sem capacity=3 items=100003 missing=0 duplicate=0 invalid=0 sequential_fifo=PASS
+sem capacity=100 items=100003 missing=0 duplicate=0 invalid=0 sequential_fifo=PASS

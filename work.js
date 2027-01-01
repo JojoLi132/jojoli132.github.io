@@ -60,7 +60,7 @@ function show(i){
  let b=document.createElement('button');b.className='card';b.setAttribute('aria-label','Read about '+name);b.innerHTML='<div class="art"><canvas aria-hidden="true" data-art="'+(j+i*5)+'"></canvas></div><span class="plus" aria-hidden="true">+</span><div class="meta">'+meta+'</div><h3>'+name+'</h3><p>'+desc+'</p>';if(!i&&j===1){b.classList.add('feature');b.querySelector('.art').outerHTML='<div class="art cover"><img src="ruins/title.png" alt=""><span>Nine locations · Browser edition</span></div>'}
 if(!i&&j===5){b.classList.add('atmos');b.querySelector('.art').outerHTML=atmosCover()}if(!i&&[6,7].includes(j))b.querySelector('.art').outerHTML=studyArt(j);
 const proof=evidenceCover(j,i);if(proof)b.querySelector('.art').outerHTML=proof;content.append(b);
- b.onclick=()=>{panel.querySelector('.body').innerHTML='<div class="meta">'+meta+'</div><h2 id="itemTitle">'+name+'</h2>'+[desc,...more].map(t=>'<p>'+t+'</p>').join('');if(!i&&j>=6)studyDemo(j,panel.querySelector(".body"));if(!i)showEvidence(j,panel.querySelector(".body"));panel.showModal();panel.scrollTop=0}
+ b.onclick=()=>{panel.querySelector('.body').innerHTML='<div class="meta">'+meta+'</div><h2 id="itemTitle">'+name+'</h2>'+[desc,...more].map(t=>'<p>'+t+'</p>').join('');if(!i)showEvidence(j,panel.querySelector(".body"));panel.showModal();panel.scrollTop=0}
  });
 
  if(i===0){const cards=[...content.children];const divider=document.createElement('h3');divider.className='moreWork';divider.textContent='More coursework';for(const [k,label] of [[5,'Compare measurements'],[1,'Explore the game'],[7,'Explore the database →']])cards[k].insertAdjacentHTML('beforeend','<span class="spot">'+label+'</span>');const duo=document.createElement('div');duo.className='duo';
@@ -75,7 +75,9 @@ const proof=evidenceCover(j,i);if(proof)b.querySelector('.art').outerHTML=proof;
  link.insertAdjacentHTML('beforeend','<span class="spot">Replay the search →</span>');
  const modelsLink=document.createElement('a');modelsLink.className='card';modelsLink.href='#models';cards[0].querySelector('.plus')?.remove();modelsLink.append(...cards[0].childNodes);
  modelsLink.insertAdjacentHTML('beforeend','<span class="spot">Compare the models →</span>');
- duo.append(tic,air,gameLink,fitLink);content.replaceChildren(duo,divider,modelsLink,link,cards[8])}
+ const queueLink=document.createElement('a');queueLink.className='card';queueLink.href='#queue';cards[8].querySelector('.plus')?.remove();queueLink.append(...cards[8].childNodes);
+ queueLink.insertAdjacentHTML('beforeend','<span class="spot">Trace the threads →</span>');
+ duo.append(tic,air,gameLink,fitLink);content.replaceChildren(duo,divider,modelsLink,link,queueLink)}
  drawAll()
 }
 const pages=['#work','#experience','#about'];

@@ -1,0 +1,27 @@
+Starting Producer-Consumer Test with 1000000 random digits.
+
+=== Testing Mutex/Condition Variables Implementation ===
+Producer 2 sum: 1123477
+Producer 3 sum: 1125683
+Consumer 3 sum: 1125618
+Consumer 1 sum: 1126790
+Consumer 2 sum: 1123330
+Producer 0 sum: 1122792
+Producer 1 sum: 1124657
+Consumer 0 sum: 1120871
+Total produced sum: 4496609
+Total consumed sum: 4496609
+Test PASSED
+
+=== Testing Semaphore Implementation ===
+Consumer 0 sum: 1123923
+Producer 1 sum: 1124657
+Consumer 2 sum: 1123664
+Producer 2 sum: 1123477
+Consumer 3 sum: 1125142
+Producer 0 sum: 1122792
+Producer 3 sum: 1125683
+Consumer 1 sum: 1123880
+Total produced sum: 4496609
+Total consumed sum: 4496609
+Test PASSED

@@ -12,7 +12,7 @@ function benchRows(compiler,run){
 function evidenceCover(j,i){
  if(i===1)return '<div class="art workflow">'+phases[j].map(t=>'<span>'+t+'</span>').join('')+'</div>';
  if(j===3)return '<div class="art bench"><strong>GCC · mean of three runs</strong>'+benchRows('GCC',0)+'</div>';
- if(j===8)return '<div class="art buffer"><strong>Bounded buffer</strong><div class="fifo"><span>1</span><span>2</span><span></span><span></span></div><span>2 full · 2 free</span></div>';
+ if(j===8)return '<div class="art"><svg viewBox="0 0 420 250" width="100%" height="100%" style="background:#102f43" font-family="Segoe UI,Arial" fill="#ecfaff" aria-hidden="true"><text x="38" y="51" font-size="19" font-weight="600">Producer waiting</text><text x="382" y="51" text-anchor="end" font-size="16">3 / 3 full</text>'+queueData26.events.cv1[1].slots.map((n,i)=>'<rect x="'+(38+118*i)+'" y="78" width="106" height="86" fill="#9de6d2" rx="10"/><text text-anchor="middle" font-weight="600" font-size="36" x="'+(91+118*i)+'" y="134" fill="#133e43">'+n+'</text>').join('')+'<text x="91" y="195" text-anchor="middle" font-size="16" fill="#ffdc9f">IN · OUT</text><text x="380" y="212" text-anchor="end" font-size="16">Next read · 3</text></svg></div>';
  if(evidence[j])return '<div class="art proofPic item'+j+'"><img loading="lazy" alt="" src="evidence/'+evidence[j][0][0]+'"></div>';
  return ''
 }
@@ -33,5 +33,4 @@ function showEvidence(j,box){
  stage.innerHTML='<div class="controls"><label>Compiler<select><option>GCC</option><option>Clang</option></select></label><label>Trial<select><option>Mean</option><option>Run 1</option><option>Run 2</option><option>Run 3</option></select></label></div><div class="bench"></div><small>CSE 2421 · Lab 5 report · Elapsed time in seconds. Shorter bars mean faster runs.</small>';
  const menus=stage.querySelectorAll('select');stage.onchange=()=>stage.querySelector('.bench').innerHTML=benchRows(menus[0].value,menus[1].selectedIndex);stage.onchange()
  }
- if(j===8)box.insertAdjacentHTML('beforeend','<details><summary>Read the producer’s wait condition</summary><pre>while (bb-&gt;count == bb-&gt;capacity)\n    check(pthread_cond_wait(&amp;bb-&gt;not_full, &amp;bb-&gt;mutex));\n\nbb-&gt;buffer[bb-&gt;in] = item;\nbb-&gt;in = (bb-&gt;in + 1) % bb-&gt;capacity;\nbb-&gt;count++;</pre><small>CSE 2431 · bounded_buffer_mutexcv.c · Excerpt</small></details>');
 }
