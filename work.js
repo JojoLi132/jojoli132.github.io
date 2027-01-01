@@ -65,13 +65,15 @@ const proof=evidenceCover(j,i);if(proof)b.querySelector('.art').outerHTML=proof;
  b.onclick=()=>{panel.querySelector('.body').innerHTML='<div class="meta">'+meta+'</div><h2 id="itemTitle">'+name+'</h2>'+[desc,...more].map(t=>'<p>'+t+'</p>').join('');if(!i&&j===0)pcaDemo();if(!i&&j>=6)studyDemo(j,panel.querySelector(".body"));if(!i)showEvidence(j,panel.querySelector(".body"));panel.showModal();panel.scrollTop=0}
  });
 
- if(i===0){const cards=[...content.children];const divider=document.createElement('h3');divider.className='moreWork';divider.textContent='More coursework';for(const [k,label] of [[5,'Compare measurements'],[1,'Explore the game'],[7,'Test the SQL join']])cards[k].insertAdjacentHTML('beforeend','<span class="spot">'+label+'</span>');const duo=document.createElement('div');duo.className='duo';
+ if(i===0){const cards=[...content.children];const divider=document.createElement('h3');divider.className='moreWork';divider.textContent='More coursework';for(const [k,label] of [[5,'Compare measurements'],[1,'Explore the game'],[7,'Explore the database →']])cards[k].insertAdjacentHTML('beforeend','<span class="spot">'+label+'</span>');const duo=document.createElement('div');duo.className='duo';
  const tic=document.createElement('a');tic.href='#ticnote';tic.className='card';
  tic.innerHTML=`<div class="art"><svg viewBox="0 0 480 230" aria-hidden="true" style="background:#102e50"><g font-family="Segoe UI,Arial" fill="#fff"><text x="36" y="43" font-size="14" fill="#9de3da" letter-spacing="2">SHADOW AI  /  STUDY SESSION</text><text x="36" y="86" font-size="28">The queue is full. Who can move?</text><g font-size="17" text-anchor="middle"><text x="72" y="161" fill="#ffc48d">Take A</text><text x="413" y="161">Add D</text><path d="M132 155h-28m7 -6 -7 6 7 6M372 155h-28m7 -6 -7 6 7 6" stroke="white" stroke-width="2" fill="none"/>${['A','B','C'].map((x,i)=>'<rect x="'+(145+65*i)+'" y="125" width="57" height="59" rx="9" fill="'+(i===0?'#92e3d2':'#e3eefc')+'"/><text x="'+(174+65*i)+'" y="163" font-size="23" fill="#102e50">'+x+'</text>').join('')}</g></g></svg></div><div class="meta">Mobvoi · Student use case</div><h3>TicNote Shadow AI</h3><p>I demonstrated how Shadow could guide a study session. Try a walkthrough based on two operating systems lectures and my multithreading lab.</p><span class="spot">Try the study walkthrough →</span>`;
  const air=document.createElement('a');air.href='#atmoslab';air.className='card atmos';air.innerHTML=cards[5].innerHTML.replace('Compare measurements','Compare measurements →').replace(/<span class="plus".*?<\/span>/,'');
  const gameLink=document.createElement('a');gameLink.className='card feature';gameLink.href='#starlight-ruins';
  cards[1].querySelector('.plus')?.remove();gameLink.append(...cards[1].childNodes);
- duo.append(tic,air,gameLink,cards[7]);content.replaceChildren(duo,divider,...[6,8,0,2,3,4].map(k=>cards[k]))}
+ const fitLink=document.createElement('a');fitLink.className='card';fitLink.href='#fit-4-life';
+ cards[7].querySelector('.plus')?.remove();fitLink.append(...cards[7].childNodes);
+ duo.append(tic,air,gameLink,fitLink);content.replaceChildren(duo,divider,...[6,8,0,2,3,4].map(k=>cards[k]))}
  drawAll()
 }
 const pages=['#work','#experience','#about'];

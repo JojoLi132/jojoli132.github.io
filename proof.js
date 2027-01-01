@@ -34,5 +34,4 @@ function showEvidence(j,box){
  const menus=stage.querySelectorAll('select');stage.onchange=()=>stage.querySelector('.bench').innerHTML=benchRows(menus[0].value,menus[1].selectedIndex);stage.onchange()
  }
  if(j===8)box.insertAdjacentHTML('beforeend','<details><summary>Read the producer’s wait condition</summary><pre>while (bb-&gt;count == bb-&gt;capacity)\n    check(pthread_cond_wait(&amp;bb-&gt;not_full, &amp;bb-&gt;mutex));\n\nbb-&gt;buffer[bb-&gt;in] = item;\nbb-&gt;in = (bb-&gt;in + 1) % bb-&gt;capacity;\nbb-&gt;count++;</pre><small>CSE 2431 · bounded_buffer_mutexcv.c · Excerpt</small></details>');
- if(j===7)box.insertAdjacentHTML('beforeend','<details><summary>Inspect the schedule join</summary><pre>LEFT JOIN CLASS_REGISTRATION AS r\n    ON r.class_session_id = s.class_session_id\n   AND r.registration_status IN (\'Registered\', \'Attended\')</pre><small>Fit-4-Life · SCHEDULE_VIEW · 304 attended, 87 registered, 59 canceled.</small></details>')
 }

@@ -2,9 +2,7 @@ const studies=[
 ['CSE 3521 · Python','The cost of a shortcut','Compare four search algorithms on a grid where the shortest route crosses expensive terrain.',
 'I implemented depth-first, breadth-first, uniform-cost and A* search in a course framework. Each node stores its parent and incoming action. Once the goal is reached, I follow those links back to reconstruct the path.',
 'In this example, moving one square costs 1 except on the orange strip. Breadth-first search minimizes moves. Uniform-cost search considers the accumulated cost. A* also uses Manhattan distance as a lower bound on the remaining cost.'],
-['CSE 3241 · SQLite','Fit-4-Life','An inner join hid a class with no active registrations. See why a left join keeps all 149 sessions in our gym schedule.',
-'Our database maps 28 entities to 36 tables and three reporting views for club memberships, lockers and class schedules. I traced a booking from the registration table to the schedule a member would see.',
-'The schedule joins registrations by session and filters out cancellations inside the join. Counting member IDs keeps the empty session at zero. Counting rows would give it a phantom attendee.'],
+['CSE 3241 · SQLite','Fit-4-Life','I implemented the schema and three views for a fitness club database. See how a single SQL change can hide a class or add a booking.'],
 ['CSE 2431 · C · POSIX threads','When the queue fills up','Step through a bounded buffer and see why a waiting producer must release the lock.',
 'I implemented the same producer–consumer queue with a mutex and condition variables, then with semaphores. I wrote tests for both versions. The course-provided driver passes one million items to each test.',
 'With a condition variable, the waiting thread releases its mutex and checks the condition again after waking. In the semaphore version, a producer waits for a free slot before locking the buffer. Otherwise a full queue could leave the consumer unable to take the lock.']
@@ -39,7 +37,7 @@ function board(r){
 }
 function studyArt(j){
  if(j===6)return '<div class="art graph">'+board(solveGrid(3,5))+'</div>';
- if(j===7)return '<div class="art histogram">'+[1,15,50,58,23,2].map((h,i)=>'<div style="height:'+(h+3)+'%"><span>'+i+'</span></div>').join('')+'</div>';
+ if(j===7)return fitCover();
  return '<div class="art ring">'+Array.from({length:10},(_,i)=>'<i style="transform:rotate('+i*36+'deg)"></i>').join('')+'</div>'
 }
 function studyDemo(j,box){
@@ -48,10 +46,6 @@ function studyDemo(j,box){
  stage.innerHTML='<div class="controls"><label>Search<select><option>Depth-first</option><option>Breadth-first</option><option>Uniform-cost</option><option selected>A*</option></select></label><label>Orange cost<input type="range" min="1" max="9" value="5"></label></div><div class="graph"></div><output aria-live="polite"></output><small>Illustrative grid · S is the start, G is the goal. Blue dots trace the route.</small>';
  const refresh=()=>{const w=+stage.querySelector('input').value,r=solveGrid(stage.querySelector('select').selectedIndex,w);stage.querySelector('.graph').innerHTML=board(r);stage.querySelector('output').textContent='Orange cost '+w+' · '+(r.path.length-1)+' moves · Cost '+r.cost+' · '+r.visited+' states visited'};
  stage.oninput=refresh;refresh();
- }else if(j===7){
- stage.innerHTML='<div class="controls"><label>Schedule query<select><option>Left join</option><option>Inner join</option></select></label></div><div class="art histogram"></div><output aria-live="polite"></output><small>Horizontal axis shows counted members per class. Bar labels show the number of sessions. Based on 4,332 rows of course test data. SQLite integrity and foreign-key checks passed.</small>';
- const refresh=()=>{let inner=stage.querySelector('select').selectedIndex;stage.querySelector('.histogram').innerHTML=[inner?0:1,15,50,58,23,2].map((n,i)=>'<div style="height:'+n+'%"><b>'+n+'</b><span>'+i+'</span></div>').join('');stage.querySelector('output').textContent=inner?'148 sessions · The empty class disappears.':'149 sessions · One has no qualifying registrations.'};
- stage.onchange=refresh;refresh();
  }else{
  stage.innerHTML='<div class="controls"><button>Produce</button><button>Consume</button><button>Reset</button></div><div class="fifo"></div><output aria-live="polite"></output><small>Four-slot illustration · Items leave in arrival order.</small>';
  let q=[1,2],next=3;

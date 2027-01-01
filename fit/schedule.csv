@@ -1,0 +1,150 @@
+class_session_id,club_id,club_name,class_date,start_time,end_time,class_name,registered_member_count
+1,10,Fit-4-Life Louisville Highlands,2026-03-02,06:00:00,06:45:00,HIIT Express,2
+2,1,Fit-4-Life Cincinnati Downtown,2026-03-03,09:00:00,09:45:00,Aqua Fit,4
+3,8,Fit-4-Life Dayton,2026-03-04,12:00:00,12:45:00,Mat Pilates,3
+4,9,Fit-4-Life Cleveland,2026-03-05,06:00:00,07:00:00,Strength Foundations,3
+5,2,Fit-4-Life Cincinnati Oakley,2026-03-05,18:30:00,19:30:00,Zumba Fitness,2
+6,6,Fit-4-Life Columbus Short North,2026-03-06,09:30:00,10:30:00,Senior Mobility,3
+7,10,Fit-4-Life Louisville Highlands,2026-03-09,06:00:00,06:45:00,HIIT Express,3
+8,1,Fit-4-Life Cincinnati Downtown,2026-03-10,09:00:00,09:45:00,Aqua Fit,4
+9,8,Fit-4-Life Dayton,2026-03-11,12:00:00,12:45:00,Mat Pilates,3
+10,9,Fit-4-Life Cleveland,2026-03-12,06:00:00,07:00:00,Strength Foundations,3
+11,2,Fit-4-Life Cincinnati Oakley,2026-03-12,18:30:00,19:30:00,Zumba Fitness,4
+12,6,Fit-4-Life Columbus Short North,2026-03-13,09:30:00,10:30:00,Senior Mobility,3
+13,3,Fit-4-Life Newport,2026-11-23,06:00:00,06:45:00,HIIT Express,2
+14,6,Fit-4-Life Columbus Short North,2026-11-23,06:00:00,06:45:00,HIIT Express,1
+15,10,Fit-4-Life Louisville Highlands,2026-11-23,06:00:00,06:45:00,HIIT Express,2
+16,3,Fit-4-Life Newport,2026-11-23,18:00:00,19:00:00,Vinyasa Flow Yoga,2
+17,7,Fit-4-Life Columbus Polaris,2026-11-23,18:00:00,19:00:00,Vinyasa Flow Yoga,2
+18,10,Fit-4-Life Louisville Highlands,2026-11-23,18:00:00,19:00:00,Vinyasa Flow Yoga,2
+19,1,Fit-4-Life Cincinnati Downtown,2026-11-24,09:00:00,09:45:00,Aqua Fit,4
+20,7,Fit-4-Life Columbus Polaris,2026-11-24,09:00:00,09:45:00,Aqua Fit,5
+21,4,Fit-4-Life Covington,2026-11-24,17:30:00,18:15:00,Cycle 45,2
+22,7,Fit-4-Life Columbus Polaris,2026-11-24,17:30:00,18:15:00,Cycle 45,2
+23,10,Fit-4-Life Louisville Highlands,2026-11-24,17:30:00,18:15:00,Cycle 45,2
+24,1,Fit-4-Life Cincinnati Downtown,2026-11-25,12:00:00,12:45:00,Mat Pilates,4
+25,4,Fit-4-Life Covington,2026-11-25,12:00:00,12:45:00,Mat Pilates,4
+26,8,Fit-4-Life Dayton,2026-11-25,12:00:00,12:45:00,Mat Pilates,3
+27,11,Fit-4-Life Louisville St. Matthews,2026-11-25,12:00:00,12:45:00,Mat Pilates,2
+28,1,Fit-4-Life Cincinnati Downtown,2026-11-25,18:00:00,18:45:00,Barre Sculpt,2
+29,4,Fit-4-Life Covington,2026-11-25,18:00:00,18:45:00,Barre Sculpt,3
+30,5,Fit-4-Life Florence,2026-11-25,18:00:00,18:45:00,Barre Sculpt,1
+31,8,Fit-4-Life Dayton,2026-11-25,18:00:00,18:45:00,Barre Sculpt,3
+32,11,Fit-4-Life Louisville St. Matthews,2026-11-25,18:00:00,18:45:00,Barre Sculpt,2
+33,2,Fit-4-Life Cincinnati Oakley,2026-11-26,06:00:00,07:00:00,Strength Foundations,3
+34,9,Fit-4-Life Cleveland,2026-11-26,06:00:00,07:00:00,Strength Foundations,2
+35,12,Fit-4-Life Lexington,2026-11-26,06:00:00,07:00:00,Strength Foundations,1
+36,2,Fit-4-Life Cincinnati Oakley,2026-11-26,18:30:00,19:30:00,Zumba Fitness,3
+37,5,Fit-4-Life Florence,2026-11-26,18:30:00,19:30:00,Zumba Fitness,3
+38,8,Fit-4-Life Dayton,2026-11-26,18:30:00,19:30:00,Zumba Fitness,3
+39,11,Fit-4-Life Louisville St. Matthews,2026-11-26,18:30:00,19:30:00,Zumba Fitness,3
+40,12,Fit-4-Life Lexington,2026-11-26,18:30:00,19:30:00,Zumba Fitness,2
+41,2,Fit-4-Life Cincinnati Oakley,2026-11-27,09:30:00,10:30:00,Senior Mobility,3
+42,6,Fit-4-Life Columbus Short North,2026-11-27,09:30:00,10:30:00,Senior Mobility,2
+43,9,Fit-4-Life Cleveland,2026-11-27,09:30:00,10:30:00,Senior Mobility,3
+44,3,Fit-4-Life Newport,2026-11-28,09:00:00,10:00:00,Boxing Conditioning,2
+45,6,Fit-4-Life Columbus Short North,2026-11-28,09:00:00,10:00:00,Boxing Conditioning,4
+46,9,Fit-4-Life Cleveland,2026-11-28,09:00:00,10:00:00,Boxing Conditioning,3
+47,3,Fit-4-Life Newport,2026-11-30,06:00:00,06:45:00,HIIT Express,2
+48,6,Fit-4-Life Columbus Short North,2026-11-30,06:00:00,06:45:00,HIIT Express,3
+49,10,Fit-4-Life Louisville Highlands,2026-11-30,06:00:00,06:45:00,HIIT Express,3
+50,3,Fit-4-Life Newport,2026-11-30,18:00:00,19:00:00,Vinyasa Flow Yoga,3
+51,7,Fit-4-Life Columbus Polaris,2026-11-30,18:00:00,19:00:00,Vinyasa Flow Yoga,4
+52,10,Fit-4-Life Louisville Highlands,2026-11-30,18:00:00,19:00:00,Vinyasa Flow Yoga,3
+53,1,Fit-4-Life Cincinnati Downtown,2026-12-01,09:00:00,09:45:00,Aqua Fit,1
+54,7,Fit-4-Life Columbus Polaris,2026-12-01,09:00:00,09:45:00,Aqua Fit,4
+55,4,Fit-4-Life Covington,2026-12-01,17:30:00,18:15:00,Cycle 45,2
+56,7,Fit-4-Life Columbus Polaris,2026-12-01,17:30:00,18:15:00,Cycle 45,1
+57,10,Fit-4-Life Louisville Highlands,2026-12-01,17:30:00,18:15:00,Cycle 45,3
+58,1,Fit-4-Life Cincinnati Downtown,2026-12-02,12:00:00,12:45:00,Mat Pilates,4
+59,4,Fit-4-Life Covington,2026-12-02,12:00:00,12:45:00,Mat Pilates,2
+60,8,Fit-4-Life Dayton,2026-12-02,12:00:00,12:45:00,Mat Pilates,3
+61,11,Fit-4-Life Louisville St. Matthews,2026-12-02,12:00:00,12:45:00,Mat Pilates,4
+62,1,Fit-4-Life Cincinnati Downtown,2026-12-02,18:00:00,18:45:00,Barre Sculpt,4
+63,4,Fit-4-Life Covington,2026-12-02,18:00:00,18:45:00,Barre Sculpt,3
+64,5,Fit-4-Life Florence,2026-12-02,18:00:00,18:45:00,Barre Sculpt,1
+65,8,Fit-4-Life Dayton,2026-12-02,18:00:00,18:45:00,Barre Sculpt,2
+66,11,Fit-4-Life Louisville St. Matthews,2026-12-02,18:00:00,18:45:00,Barre Sculpt,4
+67,2,Fit-4-Life Cincinnati Oakley,2026-12-03,06:00:00,07:00:00,Strength Foundations,2
+68,9,Fit-4-Life Cleveland,2026-12-03,06:00:00,07:00:00,Strength Foundations,2
+69,12,Fit-4-Life Lexington,2026-12-03,06:00:00,07:00:00,Strength Foundations,2
+70,2,Fit-4-Life Cincinnati Oakley,2026-12-03,18:30:00,19:30:00,Zumba Fitness,2
+71,5,Fit-4-Life Florence,2026-12-03,18:30:00,19:30:00,Zumba Fitness,3
+72,8,Fit-4-Life Dayton,2026-12-03,18:30:00,19:30:00,Zumba Fitness,3
+73,11,Fit-4-Life Louisville St. Matthews,2026-12-03,18:30:00,19:30:00,Zumba Fitness,3
+74,12,Fit-4-Life Lexington,2026-12-03,18:30:00,19:30:00,Zumba Fitness,2
+75,2,Fit-4-Life Cincinnati Oakley,2026-12-04,09:30:00,10:30:00,Senior Mobility,3
+76,6,Fit-4-Life Columbus Short North,2026-12-04,09:30:00,10:30:00,Senior Mobility,2
+77,9,Fit-4-Life Cleveland,2026-12-04,09:30:00,10:30:00,Senior Mobility,3
+78,3,Fit-4-Life Newport,2026-12-05,09:00:00,10:00:00,Boxing Conditioning,2
+79,6,Fit-4-Life Columbus Short North,2026-12-05,09:00:00,10:00:00,Boxing Conditioning,3
+80,9,Fit-4-Life Cleveland,2026-12-05,09:00:00,10:00:00,Boxing Conditioning,3
+81,3,Fit-4-Life Newport,2026-12-07,06:00:00,06:45:00,HIIT Express,3
+82,6,Fit-4-Life Columbus Short North,2026-12-07,06:00:00,06:45:00,HIIT Express,3
+83,10,Fit-4-Life Louisville Highlands,2026-12-07,06:00:00,06:45:00,HIIT Express,3
+84,3,Fit-4-Life Newport,2026-12-07,18:00:00,19:00:00,Vinyasa Flow Yoga,1
+85,7,Fit-4-Life Columbus Polaris,2026-12-07,18:00:00,19:00:00,Vinyasa Flow Yoga,3
+86,10,Fit-4-Life Louisville Highlands,2026-12-07,18:00:00,19:00:00,Vinyasa Flow Yoga,2
+87,1,Fit-4-Life Cincinnati Downtown,2026-12-08,09:00:00,09:45:00,Aqua Fit,1
+88,7,Fit-4-Life Columbus Polaris,2026-12-08,09:00:00,09:45:00,Aqua Fit,2
+89,4,Fit-4-Life Covington,2026-12-08,17:30:00,18:15:00,Cycle 45,4
+90,7,Fit-4-Life Columbus Polaris,2026-12-08,17:30:00,18:15:00,Cycle 45,2
+91,10,Fit-4-Life Louisville Highlands,2026-12-08,17:30:00,18:15:00,Cycle 45,3
+92,1,Fit-4-Life Cincinnati Downtown,2026-12-09,12:00:00,12:45:00,Mat Pilates,3
+93,4,Fit-4-Life Covington,2026-12-09,12:00:00,12:45:00,Mat Pilates,4
+94,8,Fit-4-Life Dayton,2026-12-09,12:00:00,12:45:00,Mat Pilates,3
+95,11,Fit-4-Life Louisville St. Matthews,2026-12-09,12:00:00,12:45:00,Mat Pilates,4
+96,1,Fit-4-Life Cincinnati Downtown,2026-12-09,18:00:00,18:45:00,Barre Sculpt,2
+97,4,Fit-4-Life Covington,2026-12-09,18:00:00,18:45:00,Barre Sculpt,3
+98,5,Fit-4-Life Florence,2026-12-09,18:00:00,18:45:00,Barre Sculpt,3
+99,8,Fit-4-Life Dayton,2026-12-09,18:00:00,18:45:00,Barre Sculpt,1
+100,11,Fit-4-Life Louisville St. Matthews,2026-12-09,18:00:00,18:45:00,Barre Sculpt,3
+101,2,Fit-4-Life Cincinnati Oakley,2026-12-10,06:00:00,07:00:00,Strength Foundations,2
+102,9,Fit-4-Life Cleveland,2026-12-10,06:00:00,07:00:00,Strength Foundations,2
+103,12,Fit-4-Life Lexington,2026-12-10,06:00:00,07:00:00,Strength Foundations,2
+104,2,Fit-4-Life Cincinnati Oakley,2026-12-10,18:30:00,19:30:00,Zumba Fitness,3
+105,5,Fit-4-Life Florence,2026-12-10,18:30:00,19:30:00,Zumba Fitness,3
+106,8,Fit-4-Life Dayton,2026-12-10,18:30:00,19:30:00,Zumba Fitness,1
+107,11,Fit-4-Life Louisville St. Matthews,2026-12-10,18:30:00,19:30:00,Zumba Fitness,3
+108,12,Fit-4-Life Lexington,2026-12-10,18:30:00,19:30:00,Zumba Fitness,3
+109,2,Fit-4-Life Cincinnati Oakley,2026-12-11,09:30:00,10:30:00,Senior Mobility,4
+110,6,Fit-4-Life Columbus Short North,2026-12-11,09:30:00,10:30:00,Senior Mobility,2
+111,9,Fit-4-Life Cleveland,2026-12-11,09:30:00,10:30:00,Senior Mobility,2
+112,3,Fit-4-Life Newport,2026-12-12,09:00:00,10:00:00,Boxing Conditioning,3
+113,6,Fit-4-Life Columbus Short North,2026-12-12,09:00:00,10:00:00,Boxing Conditioning,4
+114,9,Fit-4-Life Cleveland,2026-12-12,09:00:00,10:00:00,Boxing Conditioning,2
+115,3,Fit-4-Life Newport,2026-12-14,06:00:00,06:45:00,HIIT Express,1
+116,6,Fit-4-Life Columbus Short North,2026-12-14,06:00:00,06:45:00,HIIT Express,3
+117,10,Fit-4-Life Louisville Highlands,2026-12-14,06:00:00,06:45:00,HIIT Express,3
+118,3,Fit-4-Life Newport,2026-12-14,18:00:00,19:00:00,Vinyasa Flow Yoga,2
+119,7,Fit-4-Life Columbus Polaris,2026-12-14,18:00:00,19:00:00,Vinyasa Flow Yoga,2
+120,10,Fit-4-Life Louisville Highlands,2026-12-14,18:00:00,19:00:00,Vinyasa Flow Yoga,3
+121,1,Fit-4-Life Cincinnati Downtown,2026-12-15,09:00:00,09:45:00,Aqua Fit,3
+122,7,Fit-4-Life Columbus Polaris,2026-12-15,09:00:00,09:45:00,Aqua Fit,3
+123,4,Fit-4-Life Covington,2026-12-15,17:30:00,18:15:00,Cycle 45,4
+124,7,Fit-4-Life Columbus Polaris,2026-12-15,17:30:00,18:15:00,Cycle 45,1
+125,10,Fit-4-Life Louisville Highlands,2026-12-15,17:30:00,18:15:00,Cycle 45,2
+126,1,Fit-4-Life Cincinnati Downtown,2026-12-16,12:00:00,12:45:00,Mat Pilates,5
+127,4,Fit-4-Life Covington,2026-12-16,12:00:00,12:45:00,Mat Pilates,4
+128,8,Fit-4-Life Dayton,2026-12-16,12:00:00,12:45:00,Mat Pilates,2
+129,11,Fit-4-Life Louisville St. Matthews,2026-12-16,12:00:00,12:45:00,Mat Pilates,1
+130,1,Fit-4-Life Cincinnati Downtown,2026-12-16,18:00:00,18:45:00,Barre Sculpt,2
+131,4,Fit-4-Life Covington,2026-12-16,18:00:00,18:45:00,Barre Sculpt,4
+132,5,Fit-4-Life Florence,2026-12-16,18:00:00,18:45:00,Barre Sculpt,1
+133,8,Fit-4-Life Dayton,2026-12-16,18:00:00,18:45:00,Barre Sculpt,2
+134,11,Fit-4-Life Louisville St. Matthews,2026-12-16,18:00:00,18:45:00,Barre Sculpt,4
+135,2,Fit-4-Life Cincinnati Oakley,2026-12-17,06:00:00,07:00:00,Strength Foundations,3
+136,9,Fit-4-Life Cleveland,2026-12-17,06:00:00,07:00:00,Strength Foundations,1
+137,12,Fit-4-Life Lexington,2026-12-17,06:00:00,07:00:00,Strength Foundations,3
+138,2,Fit-4-Life Cincinnati Oakley,2026-12-17,18:30:00,19:30:00,Zumba Fitness,2
+139,5,Fit-4-Life Florence,2026-12-17,18:30:00,19:30:00,Zumba Fitness,2
+140,8,Fit-4-Life Dayton,2026-12-17,18:30:00,19:30:00,Zumba Fitness,3
+141,11,Fit-4-Life Louisville St. Matthews,2026-12-17,18:30:00,19:30:00,Zumba Fitness,2
+142,12,Fit-4-Life Lexington,2026-12-17,18:30:00,19:30:00,Zumba Fitness,3
+143,2,Fit-4-Life Cincinnati Oakley,2026-12-18,09:30:00,10:30:00,Senior Mobility,3
+144,6,Fit-4-Life Columbus Short North,2026-12-18,09:30:00,10:30:00,Senior Mobility,2
+145,9,Fit-4-Life Cleveland,2026-12-18,09:30:00,10:30:00,Senior Mobility,3
+146,3,Fit-4-Life Newport,2026-12-19,09:00:00,10:00:00,Boxing Conditioning,2
+147,6,Fit-4-Life Columbus Short North,2026-12-19,09:00:00,10:00:00,Boxing Conditioning,4
+148,9,Fit-4-Life Cleveland,2026-12-19,09:00:00,10:00:00,Boxing Conditioning,2
+149,1,Fit-4-Life Cincinnati Downtown,2026-12-20,09:00:00,09:45:00,Aqua Fit,0

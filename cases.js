@@ -1,5 +1,6 @@
 const caseRoot=document.querySelector('#caseStudy');
 function caseView(hash){
+ if(hash==='#fit-4-life'){fitCase();return true}
  if(hash==='#starlight-ruins'){caseRoot.replaceChildren();gameCase21();return true}
  const active=['#ticnote','#atmoslab'].includes(hash),tic=hash==='#ticnote';
  document.body.classList.toggle('reading',active);
