@@ -1,0 +1,17 @@
+.search24 .range24,.search24 #event24{display:block;font-size:15px;font-weight:600;margin-top:15px}
+.search24 input[type=range]{display:block;width:100%;accent-color:#10534e;margin:12px 0}
+.search24 #cost24{color:#10534e;margin-left:6px}
+.legend24{font-size:14px;line-height:1.5}
+.controls24{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+.search24 button:disabled{opacity:.45;cursor:default}
+.search24 .chosen24{background:#d9eeeb;color:#104b43}
+.search24 .compare22 h3{font-size:31px;line-height:1.15;margin:0}
+.search24 .result22{padding:10px;margin:20px 0}
+.search24 .links22{margin-top:18px}
+#map24 svg{display:block;margin-bottom:8px}
+.search24 .compare22{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.search24 #bench24{margin-top:16px}
+#content .shortcut24{display:flex;align-items:center;justify-content:center;background:#122d47}
+#content .shortcut24 svg{width:100%;height:95%}
+@media(max-width:900px){.search24 .compare22{grid-template-columns:minmax(0,1fr)}.search24 .compare22 h3{font-size:26px}.search24 .result22{padding:4px}.search24 .result22 table{font-size:12px}.search24 .result22 :is(td,th){padding:10px 2px}}
+@media(min-width:701px) and (max-width:950px){#content.grid:has(.moreWork)>.card:last-child{grid-column:1/-1;max-width:calc(50% - 12px);justify-self:center;width:100%}}

@@ -1,5 +1,5 @@
 const projects=[
-['Python · NumPy · Oct 2026','Projection and model fitting','Rotate a projection axis to see how much variation survives in one dimension.',
+['CSE 3521 · Python · NumPy','Projection and model fitting','Explore what PCA keeps and compare two nonlinear fits on held-out data.',
 'In Ohio State’s introductory AI course, I implemented three steps of principal component analysis in a supplied framework. I computed the mean, built the covariance matrix and projected centered data onto the selected principal components.',
 'The framework handled eigendecomposition and visualization. I compared the projections of MNIST, Swiss roll and toy datasets. The rolled surface illustrates a limit of PCA. A linear projection can preserve directions of high variance without unfolding the surface.'],
 ['CSE 3902 · C# · MonoGame','Starlight Ruins','I built the map, puzzle layouts and player animations for our five-person game. Play it or inspect the code behind each scene.',
@@ -73,7 +73,9 @@ const proof=evidenceCover(j,i);if(proof)b.querySelector('.art').outerHTML=proof;
  cards[1].querySelector('.plus')?.remove();gameLink.append(...cards[1].childNodes);
  const fitLink=document.createElement('a');fitLink.className='card';fitLink.href='#fit-4-life';
  cards[7].querySelector('.plus')?.remove();fitLink.append(...cards[7].childNodes);
- duo.append(tic,air,gameLink,fitLink);content.replaceChildren(duo,divider,...[6,8,0,2,3,4].map(k=>cards[k]))}
+ const link=document.createElement('a');link.className='card';link.href='#shortcut';cards[6].querySelector('.plus')?.remove();link.append(...cards[6].childNodes);
+ link.insertAdjacentHTML('beforeend','<span class="spot">Replay the search →</span>');
+ duo.append(tic,air,gameLink,fitLink);content.replaceChildren(duo,divider,cards[0],link,cards[8])}
  drawAll()
 }
 const pages=['#work','#experience','#about'];
@@ -103,5 +105,5 @@ function pcaDemo(){
  box.querySelector('svg').innerHTML='<g transform="translate(180 125) scale(1 -1)">'+marks+'</g>';
  box.querySelector('output').textContent=slider.value+'° · '+(100*(xx*u*u+2*xy*u*v+yy*v*v)/(xx+yy)).toFixed(1)+'% of variance retained';
  }
- box.insertAdjacentHTML('beforeend','<h3>Checking the math</h3><p>In a second assignment, I fitted nonlinear models with Gauss–Newton and gradient descent. Both methods use the Jacobian, so a bug in the derivatives could affect both fits. I compared the analytic derivatives with central differences. The largest absolute difference in the check was 1.54 × 10⁻¹⁰.</p><p>For Bayesian networks, I computed conditional probabilities by enumerating possible assignments and by recursively traversing the probability tree.</p>');slider.oninput=plot;box.querySelector('button').onclick=()=>{slider.value=Math.round(90/Math.PI*Math.atan2(2*xy,xx-yy));plot()};plot();
+ box.insertAdjacentHTML('beforeend','<h3>Checking the math</h3><p>In a second assignment, I fitted nonlinear models with Gauss–Newton and gradient descent. Both methods use the Jacobian, so a bug in the derivatives could affect both fits. I compared the analytic derivatives with central differences. The largest absolute difference in the check was 1.54 × 10⁻¹⁰.</p><p>On the same nonlinear dataset, Gauss–Newton had slightly lower training mean squared error (0.001808 vs. 0.001847), but gradient descent had lower test error (0.001724 vs. 0.001834). I would miss that reversal if I only compared training loss.</p>');slider.oninput=plot;box.querySelector('button').onclick=()=>{slider.value=Math.round(90/Math.PI*Math.atan2(2*xy,xx-yy));plot()};plot();
 }
