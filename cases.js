@@ -15,50 +15,73 @@ function caseView(hash){
 }
 const ticStudy=`
 <section class="studyWalk" aria-labelledby="walkTitle">
- <div class="meta">Interactive walkthrough · Database systems</div>
- <h2 id="walkTitle">Why did a class disappear?</h2>
- <p>Try a SQL problem from my Fit-4-Life coursework. This example uses scripted notes and responses, with no live connection to Shadow.</p>
+ <div class="meta">Ohio State · CSE 2431 · Autumn 2026</div>
+ <h2 id="walkTitle">The queue is full. Who can move?</h2>
+ <p>I built this scripted exercise for my portfolio using Lectures 23 and 24 and my Lab 4 submission. The responses run locally, without a live connection to Shadow.</p>
  <div class="studyPair">
-  <section class="notebook"><div class="noteLabel">Sample notes / SQL joins</div>
-   <p>Our gym schedule lists <strong>149 sessions</strong>. Only 148 have at least one registration that hasn’t been canceled.</p>
-   <div class="sessionTable"><span>Class</span><span>Members</span><b>Yoga</b><b>3</b><b>Boxing</b><b>0</b><b>Cycling</b><b>2</b></div>
-   <small>Three illustrative rows</small>
-   <p>An inner join keeps matching rows. A left join also keeps every row from the left table, filling missing values on the right with NULL.</p>
-   <p>COUNT(*) counts rows. COUNT(member_id) skips missing member IDs.</p>
+  <section class="notebook">
+   <div class="noteLabel">Lab 4 / Producer and consumer</div>
+   <h3 id="queueTitle">A three-slot queue</h3>
+   <div class="queueFlow"><span>Consumer</span><span aria-hidden="true">←</span><strong id="capacity19"></strong><span aria-hidden="true">←</span><span>Producer</span></div>
+   <div class="queueSlots" id="slots19"></div>
+   <div id="lock19"></div>
+   <p id="queueText"></p>
+   <small>Illustration with three slots. My lab tests used 100.</small>
   </section>
   <section class="studyAction"><div class="studySteps" role="group" aria-label="Study activity"><button>1. Summary</button><button>2. Review</button><button>3. Practice</button></div><div id="studyOutput" aria-live="polite"></div></section>
  </div>
 </section>
-<section class="notes"><div><div class="meta">My role at Mobvoi</div><h2>At the booth</h2></div><div>
- <p>At the World Artificial Intelligence Conference in Shanghai and CES in Las Vegas, I demonstrated TicNote and answered visitors’ questions. As a computer science student, I could explain Shadow through a routine I know well, from reviewing a lecture to getting unstuck on homework.</p>
- <p>My role was to show visitors how they could use the product. I created this interactive example separately for my portfolio.</p>
- <a href="#experience">See my work at Mobvoi →</a></div></section>
-<section class="notes"><div><div class="meta">Product analysis</div><h2>What makes a study tool useful?</h2></div><div>
- <h3>Give students a reason to return</h3><p>A summary is easy to show in a short demo. The harder question is why a student would reopen the notes that evening. My hypothesis is that a question based on the same material gives them a reason to come back and check what they remember.</p>
- <h3>Let the student choose how much help to get</h3><p>In this walkthrough, students can ask for a hint before reading the explanation. That leaves room for the student to try the problem. Someone who already understands the concept can skip the hint.</p>
- <h3>How I’d test the idea</h3><p>I’d randomly assign students to a summary alone or the same summary with guided practice. The next day, I’d ask both groups to solve a new join problem without hints. I’d compare correct answers and time spent reviewing to see whether the extra step was worth it.</p>
- <p class="sourceNote">Product references · <a href="https://userguide.ticnote.com/app/projects-shadow" target="_blank" rel="noopener">Shadow AI guide ↗</a> · <a href="https://ticnote.com/en/blog/transcription-in-your-study" target="_blank" rel="noopener">TicNote’s study workflow ↗</a></p>
+<section class="notes"><div><div class="meta">Course material · Carmen</div><h2>From two lectures to one lab</h2></div><div>
+<h3>Lecture 23 · Condition variables</h3><p>Waiting on a condition variable releases the mutex while the thread sleeps. When it wakes, it has to reacquire the mutex and check the condition again. Another thread may have taken the available slot.</p>
+<h3>Lecture 24 · Semaphores</h3><p>A semaphore can track free slots. A producer reserves a slot before taking the lock that protects the queue. That order leaves the consumer free to make room.</p>
+<h3>Lab 4 · My implementation</h3><p>I implemented both versions of the bounded buffer in C. My tests used four producers and four consumers with a capacity of 100. The supplied main program passed one million digits to each test. I compared the sum of the values produced with the sum consumed.</p>
+<p>Equal sums are useful as a first check. They can miss errors such as losing one digit and duplicating an identical one. The walkthrough focuses on a different question. Can the threads still make progress?</p>
+</div></section>
+<section class="notes"><div><div class="meta">Product reflection</div><h2>What I’d want from a study assistant</h2></div><div>
+<h3>Ask for a prediction before giving the answer</h3><p>At WAIC in Shanghai and CES in Las Vegas, my role was to demonstrate TicNote and answer questions. As a student, I find it easy to recognize a familiar explanation. Predicting which thread can move next is a better check of what I understand.</p>
+<p>That’s why I paired each choice with a change in the queue. A student can follow the consequence of a mistake, ask for a hint and try again.</p>
+<h3>How I’d test it</h3><p>I’d compare a summary alone with the same summary plus this exercise. The next day, I’d ask both groups to explain what happens when a consumer faces an empty queue. I’d compare their reasoning and the time they spent reviewing.</p>
+<a href="#experience">My work at Mobvoi →</a>
+<p class="sourceNote">Product references · <a href="https://userguide.ticnote.com/app/projects-shadow" target="_blank" rel="noopener">Shadow AI guide ↗</a> · <a href="https://ticnote.com/en/blog/transcription-in-your-study" target="_blank" rel="noopener">TicNote’s study workflow ↗</a></p>
 </div></section>`;
 function reviewTask(){
- const steps=[...caseRoot.querySelectorAll('.studySteps button')],out=caseRoot.querySelector('#studyOutput');
- let answer=-1,hint=false,solution=false;
+ const q=s=>caseRoot.querySelector(s),steps=[...caseRoot.querySelectorAll('.studySteps button')],out=q('#studyOutput');
+ let review=-1,practice=-1,hint=false;
+ function queue(items,lock,desc){
+  q('#capacity19').textContent=items.length+' / 3 full';
+  q('#slots19').innerHTML=[...items,...Array(3-items.length).fill(null)].map(x=>x===null?'<span class="vacant">Free</span>':'<span>'+x+'</span>').join('');
+  q('#lock19').textContent='Queue lock · '+lock;
+  q('#queueText').textContent=desc;
+ }
  function showStep(i){
   steps.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
-  if(i===0)out.innerHTML=`<small>Student prompt</small><h3>Summarize the issue in two sentences.</h3><p>An inner join hides Boxing because it has no matching registrations. Start with the session list and use a left join to keep all 149 sessions, including the empty one.</p><button class="studyNext">Check my understanding →</button>`;
-  if(i===1)out.innerHTML=`<small>Quick check</small><h3>Which table goes on the left if we need every class?</h3><div class="studyQuiz">${['Registrations','Sessions'].map((s,j)=>'<button aria-pressed="'+(answer===j)+'">'+s+'</button>').join('')}</div><p>${answer===0?'That would preserve the registrations. Boxing has none. Which table still lists it?':answer===1?'Exactly. Sessions contains Boxing even when nobody has registered. Now check how you count members.':'Think about which table contains all 149 rows.'}</p><button class="studyNext">Try a practice problem →</button>`;
-  if(i===2)out.innerHTML=`<small>Homework help</small><h3>Boxing is back, but why does its count say 1?</h3><p>The query uses a left join and COUNT(*). Try to explain what it counted.</p>
-  <div class="studyQuiz"><button aria-expanded="${hint}">${hint?'Hide hint':'Get a hint'}</button><button aria-expanded="${solution}">${solution?'Hide explanation':'Explain why'}</button></div>
-  ${hint?'<p><b>Hint</b> · Look at the row for Boxing. Does it have a member ID?</p>':''}
-  ${solution?'<p>COUNT(*) counts the row that the left join kept for Boxing. COUNT(r.member_id) skips its NULL value, so the count is zero. Here r stands for registrations.</p>':''}
-  <button class="studyNext">Start over ↺</button>`;
+  const choice=(labels,sel)=>'<div class="studyQuiz">'+labels.map((l,j)=>'<button aria-pressed="'+(sel===j)+'">'+l+'</button>').join('')+'</div>';
+  const full=['A','B','C'];
+  queue(full,'available','The producer wants to add D. All three slots are occupied. A consumer is ready to take A.');
+  let body='';
+  if(i===0){
+   body='<small>Student prompt · Lectures 23 and 24</small><h3>Why can’t the producer just wait?</h3><p>A producer adds items. A consumer removes them. They take turns holding a lock so only one thread can change the queue at a time.</p><p>If the producer waits for space while holding that lock, the consumer cannot remove anything. Both threads are stuck.</p>';
+  }else if(i===1){
+   const responses=['The producer wakes up, but another producer adds X before it reacquires the lock. All three slots are full again.','One slot opened, then another producer filled it. Checking again prevents D from overwriting an item.'];
+   if(review===-1)queue(['B','C'],'available','A consumer took A and signaled the waiting producer. The producer has yet to reacquire the lock.');
+   else queue(['B','C','X'],'first producer','A was removed. Another producer inserted X before the first one could resume. D is still waiting.');
+   body='<small>Lecture 23 · Condition variables</small><h3>Does a wake-up guarantee space?</h3><p>A consumer removes A and signals a waiting producer. What should that producer do once it has the lock again?</p>'+choice(['Insert D immediately','Check for space again'],review)+'<p>'+(review===-1?'Choose an action to see the next state.':(review===0?'Unsafe. ':'Correct. ')+responses[review])+'</p>';
+  }else{
+   if(practice===0)queue(full,'producer · blocked','The producer holds the lock while waiting for space. The consumer needs that same lock to remove A. Neither can proceed.');
+   if(practice===1)queue(['B','C','D'],'available','The consumer removes A and releases a slot. The producer reserves that slot, locks the queue, inserts D and releases the lock.');
+   body='<small>Lecture 24 · Lab-inspired exercise</small><h3>Which step should come first?</h3><p>The queue starts full again. This time the producer uses a semaphore to reserve space.</p>'+choice(['Lock the queue','Wait for a free slot'],practice)+'<p>'+(practice===-1?'Choose the producer’s first action.':['Deadlock. Which thread can make space if the producer keeps the lock?','Progress. Waiting for a slot first lets the consumer take the lock and make room.'][practice])+'</p>';
+   body+='<button class="hint19" aria-expanded="'+hint+'">'+(hint?'Hide hint':'Get a hint')+'</button>'+(hint?'<p>Only a consumer can free a slot. What does it need before it can take A?</p>':'');
+  }
+  out.innerHTML=body+'<button class="studyNext">'+['Check my understanding →','Try the semaphore version →','Start over ↺'][i]+'</button>';
   out.querySelectorAll('.studyQuiz button').forEach((b,j)=>b.onclick=()=>{
-   if(i===1)answer=j;else if(j===0)hint=!hint;else solution=!solution;
+   if(i===1)review=j;else practice=j;
    showStep(i);out.querySelectorAll('.studyQuiz button')[j].focus({preventScroll:true});
   });
+  if(i===2)out.querySelector('.hint19').onclick=()=>{hint=!hint;showStep(i);out.querySelector('.hint19').focus({preventScroll:true})};
   out.querySelector('.studyNext').onclick=()=>{
-   if(i===2){answer=-1;hint=false;solution=false}
-   const next=(i+1)%3;showStep(next);steps[next].focus()
-  }
+   if(i===2){review=-1;practice=-1;hint=false}
+   const next=(i+1)%3;showStep(next);steps[next].focus();
+  };
  }
  steps.forEach((b,j)=>b.onclick=()=>showStep(j));showStep(0)
 }

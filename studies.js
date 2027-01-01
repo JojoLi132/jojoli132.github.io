@@ -6,7 +6,7 @@ const studies=[
 'Our database maps 28 entities to 36 tables and three reporting views for club memberships, lockers and class schedules. I traced a booking from the registration table to the schedule a member would see.',
 'The schedule joins registrations by session and filters out cancellations inside the join. Counting member IDs keeps the empty session at zero. Counting rows would give it a phantom attendee.'],
 ['CSE 2431 · C · POSIX threads','When the queue fills up','Step through a bounded buffer and see why a waiting producer must release the lock.',
-'I implemented the same producer–consumer queue with a mutex and condition variables, then with semaphores. My test driver sends one million items through each version.',
+'I implemented the same producer–consumer queue with a mutex and condition variables, then with semaphores. I wrote tests for both versions. The course-provided driver passes one million items to each test.',
 'With a condition variable, the waiting thread releases its mutex and checks the condition again after waking. In the semaphore version, a producer waits for a free slot before locking the buffer. Otherwise a full queue could leave the consumer unable to take the lock.']
 ];
 const route=[
